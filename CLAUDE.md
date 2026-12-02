@@ -29,6 +29,12 @@ Mẫu gốc: `01. DỰ ÁN NOXH - YÊN SỞ/01. DỰ ÁN NOXH - ÁNH/03. HỢP �
 - Thông tin pháp nhân Bên A lấy từ HĐ tổng thầu / HĐ Hà Quỳnh.
 - HĐ thầu phụ phải back-to-back với HĐ tổng thầu: bảo hành tối thiểu đến hết bảo hành của Tổng thầu (24 tháng kể từ khi CĐT nghiệm thu đưa vào sử dụng); phạt chậm của CĐT 0,05%/tuần, trần 8%; hồ sơ nộp CĐT 08 bộ; Tổng thầu tự chịu tiền điện, nước → chuyển cho thầu phụ.
 
+## Chủ trương lãnh đạo về loại hợp đồng
+- **Tất cả hợp đồng với thầu phụ / nhà cung cấp đều là HỢP ĐỒNG KINH TẾ**: tiêu đề "HỢP ĐỒNG KINH TẾ", số hiệu dạng `………/2026/HĐKT/VNCNEC-………`, câu ký kết "Hợp đồng kinh tế (“Hợp đồng”)".
+- **Mặc định soạn bản ĐỘC LẬP (không back-to-back)**, như HĐ Hà Quỳnh: Bên B chỉ làm việc và chịu trách nhiệm với VNCN E&C; thanh toán theo thời hạn cố định kể từ khi nhận đủ hồ sơ hợp lệ (không chờ Chủ đầu tư trả); nghiệm thu, bảo hành tính theo Bên A; không lấy đơn giá/chấp thuận/phạt của Chủ đầu tư làm điều kiện. Thầu phụ thường không chấp nhận back-to-back.
+- Chủ đầu tư, TVGS chỉ xuất hiện như bối cảnh dự án; yêu cầu của họ đến Bên B qua Bên A bằng văn bản; Bên B không được làm việc trực tiếp với Chủ đầu tư về khối lượng, đơn giá, thanh toán.
+- Chỉ soạn thêm bản back-to-back khi được yêu cầu.
+
 ## Nguyên tắc nội dung
 - Soạn hợp đồng thầu phụ / nhà cung cấp luôn ở vị thế bảo vệ quyền lợi Bên A (VNCN E&C).
 - Báo giá của nhà thầu chỉ để tham khảo đầu việc; điều kiện thương mại trong báo giá (tạm ứng, thanh toán…) không áp dụng nếu không đưa vào hợp đồng.
