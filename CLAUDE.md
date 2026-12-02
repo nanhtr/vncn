@@ -14,6 +14,7 @@ Mẫu gốc: `01. DỰ ÁN NOXH - YÊN SỞ/01. DỰ ÁN NOXH - ÁNH/03. HỢP �
   - Gạch đầu dòng `-`: bullet tự động, thụt sâu hơn cấp cha 1 bậc (1418 / 1985 / 2552), treo 567.
   - Đoạn diễn giải không đánh số: lề trái bằng lề chữ của khối cha (851 / 1418…), không thụt dòng đầu.
 - Định nghĩa ở Điều 1: thuật ngữ trước dấu ":" in đậm.
+- **Văn phong ngắn gọn (kiểu HĐ Phục Hưng)**: mỗi khoản có dòng tiêu đề in đậm (vd "4.1. Nội dung công việc"), nội dung bên dưới chỉ nêu nguyên tắc, quyền/nghĩa vụ, chế tài; chi tiết (danh mục công việc, thông số kỹ thuật, hồ sơ, mức phạt, định mức) đưa vào các Biểu và dẫn chiếu kiểu *(Chi tiết tại Biểu 01 [Tên biểu]…)* in nghiêng. Gộp điều khoản trùng, bỏ định nghĩa hiển nhiên, bỏ câu tuyên bố. Khi rút gọn phải giữ 100% quyền lợi và kèm bảng đối chiếu bản cũ – bản mới.
 - Font Times New Roman 12,5 pt, màu đen; giãn dòng đơn; cách trên/dưới 6 pt (120 twips); căn đều hai bên.
 - Khổ A4; lề trên 2 cm, dưới 2 cm, trái 3 cm, phải 2 cm.
 
