@@ -14,7 +14,7 @@ Mẫu gốc: `01. DỰ ÁN NOXH - YÊN SỞ/01. DỰ ÁN NOXH - ÁNH/03. HỢP �
   - Gạch đầu dòng `-`: bullet tự động, thụt sâu hơn cấp cha 1 bậc (1418 / 1985 / 2552), treo 567.
   - Đoạn diễn giải không đánh số: lề trái bằng lề chữ của khối cha (851 / 1418…), không thụt dòng đầu.
 - Định nghĩa ở Điều 1: thuật ngữ trước dấu ":" in đậm.
-- **Văn phong**: GIỮ NGUYÊN khung Điều/khoản/Biểu chuẩn (như bản v9 HĐ cọc XMĐ: 22 Điều, 7 Biểu) — KHÔNG gộp, đảo, đánh số lại các Điều. Chỉ viết gọn câu chữ trong từng khoản (bỏ chữ thừa, ý lặp), giữ 100% quyền lợi, thời hạn, mức tiền.
+- **Văn phong (chốt)**: GIỮ NGUYÊN đầu mục Điều/khoản chuẩn (như HĐKT cọc XMĐ v13: 22 Điều) — không gộp, đảo, đánh số lại. Nội dung từng khoản CHỈ nêu nguyên tắc (quyền, nghĩa vụ, chế tài, thời hạn chính), không trình bày dài dòng; mọi chi tiết trình bày được ở Biểu thì đưa vào Biểu (danh mục công việc, chi phí trong giá, thông số kỹ thuật/kiểm soát thi công, yêu cầu an toàn, mức phạt, định mức/khấu trừ vật tư, công tác chuẩn bị…) và dẫn chiếu in nghiêng kiểu HĐ Phục Hưng/Hà Quỳnh: *(Chi tiết tại Biểu 0x [Tên biểu] kèm theo Hợp đồng này.)*
 - Font Times New Roman 12,5 pt, màu đen; giãn dòng đơn; cách trên/dưới 6 pt (120 twips); căn đều hai bên.
 - Khổ A4; lề trên 2 cm, dưới 2 cm, trái 3 cm, phải 2 cm.
 
