@@ -27,13 +27,20 @@ Mẫu gốc: `01. DỰ ÁN NOXH - YÊN SỞ/01. DỰ ÁN NOXH - ÁNH/03. HỢP �
 - Tổng thầu: Liên danh VNCN E&C – Việt Hưng, HĐ tổng thầu số 01/2026/HĐTTXL/LDIFT-TP & LD VNCNEC-VH ngày 16/7/2026 (tòa CT1.2, CT2.1, CT2.2, CT2.3) và PL03; Thông báo giao thầu số 0608/CV/2025/IFT-TP ngày 06/08/2025. Bản gốc trong `01. DỰ ÁN NOXH - YÊN SỞ/01. DỰ ÁN NOXH - ÁNH/03. HỢP ĐỒNG/`.
 - Riêng tòa NOTM CT1.1: Chủ đầu tư là Công ty IFT, Bên A là VNCN E&C ký riêng (xem HĐ Hà Quỳnh).
 - Thông tin pháp nhân Bên A lấy từ HĐ tổng thầu / HĐ Hà Quỳnh.
-- HĐ thầu phụ phải back-to-back với HĐ tổng thầu: bảo hành tối thiểu đến hết bảo hành của Tổng thầu (24 tháng kể từ khi CĐT nghiệm thu đưa vào sử dụng); phạt chậm của CĐT 0,05%/tuần, trần 8%; hồ sơ nộp CĐT 08 bộ; Tổng thầu tự chịu tiền điện, nước → chuyển cho thầu phụ.
+- Khi được yêu cầu soạn bản back-to-back với HĐ tổng thầu: bảo hành tối thiểu đến hết bảo hành của Tổng thầu (24 tháng kể từ khi CĐT nghiệm thu đưa vào sử dụng); phạt chậm của CĐT 0,05%/tuần, trần 8%; hồ sơ nộp CĐT 08 bộ; Tổng thầu tự chịu tiền điện, nước → chuyển cho thầu phụ.
 
 ## Chủ trương lãnh đạo về loại hợp đồng
 - **Tất cả hợp đồng với thầu phụ / nhà cung cấp đều là HỢP ĐỒNG KINH TẾ**: tiêu đề "HỢP ĐỒNG KINH TẾ", số hiệu dạng `………/2026/HĐKT/VNCNEC-………`, câu ký kết "Hợp đồng kinh tế (“Hợp đồng”)".
 - **Mặc định soạn bản ĐỘC LẬP (không back-to-back)**, như HĐ Hà Quỳnh: Bên B chỉ làm việc và chịu trách nhiệm với VNCN E&C; thanh toán theo thời hạn cố định kể từ khi nhận đủ hồ sơ hợp lệ (không chờ Chủ đầu tư trả); nghiệm thu, bảo hành tính theo Bên A; không lấy đơn giá/chấp thuận/phạt của Chủ đầu tư làm điều kiện. Thầu phụ thường không chấp nhận back-to-back.
 - Chủ đầu tư, TVGS chỉ xuất hiện như bối cảnh dự án; yêu cầu của họ đến Bên B qua Bên A bằng văn bản; Bên B không được làm việc trực tiếp với Chủ đầu tư về khối lượng, đơn giá, thanh toán.
 - Chỉ soạn thêm bản back-to-back khi được yêu cầu.
+- Bản độc lập: chỉ nhắc Chủ đầu tư/TVGS ở chỗ thật cần (định nghĩa bối cảnh, giám sát/chứng kiến kỹ thuật, thành phần nghiệm thu khi họ yêu cầu, bảo hiểm công trình do CĐT mua, kênh chỉ dẫn qua Bên A); bỏ ở các chỗ khác.
+
+## Chỉ đạo lãnh đạo: Công tác chuẩn bị thi công
+- Bên B chịu trách nhiệm toàn bộ: khảo sát hiện trạng, lập phương án, thiết kế biện pháp, thi công, duy tu, tháo dỡ, hoàn trả mặt bằng. Bên A chỉ giao việc, cung cấp thông tin hiện trạng, xem xét phê duyệt.
+- Phạm vi gồm (không giới hạn): san gạt/xử lý nền sàn thao tác; đường tạm công vụ (lót tôn, đá dăm, cừ tràm…); cấp điện 3 pha, cấp nước thi công; thoát nước, hố thu/hố lắng bùn trào; mặt bằng tập kết (silo, trạm trộn, kho, lán trại); rào chắn, biển báo, chiếu sáng; mốc phụ.
+- Chi phí chia 2 nhóm: Nhóm 1 (biện pháp thông thường của nhà thầu) đã gồm trong đơn giá; Nhóm 2 (hiện trạng công trường chưa có/chưa đáp ứng) thanh toán theo Phụ lục phát sinh trên cơ sở phương án, khối lượng, dự toán Bên A duyệt.
+- Bảo vệ Bên A, không thừa không thiếu, không lãng phí: phương án tối ưu, tận dụng hạ tầng sẵn có và vật liệu luân chuyển (chỉ tính thuê/khấu hao); đơn giá theo HĐ hoặc định mức/≥03 báo giá; khối lượng không vượt phụ lục; Bên A được điều chỉnh quy mô, chọn phương án rẻ hơn, giao đơn vị khác; khảo sát thiếu sót do Bên B chịu; làm trước khi có phê duyệt thì Bên B tự chịu.
 
 ## Nguyên tắc nội dung
 - Soạn hợp đồng thầu phụ / nhà cung cấp luôn ở vị thế bảo vệ quyền lợi Bên A (VNCN E&C).
