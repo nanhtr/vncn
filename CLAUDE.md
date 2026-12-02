@@ -21,6 +21,14 @@ Mẫu gốc: `01. DỰ ÁN NOXH - YÊN SỞ/01. DỰ ÁN NOXH - ÁNH/03. HỢP �
 - Không dùng `[●]`. Để trống bằng dấu chấm lửng `………` và **tô vàng (highlight yellow)**.
 - Các phương án cần thương thảo để trong ngoặc vuông và tô vàng, ví dụ `[Bên A/Bên B]`, `[30]`.
 
+## Dự án NOXH Yên Sở – bối cảnh dùng chung cho HĐ thầu phụ
+- Dự án: Xây dựng nhà ở cho lực lượng vũ trang công an nhân dân (nhà ở xã hội cho cán bộ, chiến sỹ công an) tại các ô đất C3-ODK3 và C3-ODK4 thuộc quy hoạch phân khu đô thị H2-4, phường Yên Sở, TP Hà Nội.
+- Chủ đầu tư: Liên danh nhà đầu tư Công ty CP Đầu tư Tài chính và An ninh Công nghệ IFT và Công ty TNHH Phát triển Tiền Phong.
+- Tổng thầu: Liên danh VNCN E&C – Việt Hưng, HĐ tổng thầu số 01/2026/HĐTTXL/LDIFT-TP & LD VNCNEC-VH ngày 16/7/2026 (tòa CT1.2, CT2.1, CT2.2, CT2.3) và PL03; Thông báo giao thầu số 0608/CV/2025/IFT-TP ngày 06/08/2025. Bản gốc trong `01. DỰ ÁN NOXH - YÊN SỞ/01. DỰ ÁN NOXH - ÁNH/03. HỢP ĐỒNG/`.
+- Riêng tòa NOTM CT1.1: Chủ đầu tư là Công ty IFT, Bên A là VNCN E&C ký riêng (xem HĐ Hà Quỳnh).
+- Thông tin pháp nhân Bên A lấy từ HĐ tổng thầu / HĐ Hà Quỳnh.
+- HĐ thầu phụ phải back-to-back với HĐ tổng thầu: bảo hành tối thiểu đến hết bảo hành của Tổng thầu (24 tháng kể từ khi CĐT nghiệm thu đưa vào sử dụng); phạt chậm của CĐT 0,05%/tuần, trần 8%; hồ sơ nộp CĐT 08 bộ; Tổng thầu tự chịu tiền điện, nước → chuyển cho thầu phụ.
+
 ## Nguyên tắc nội dung
 - Soạn hợp đồng thầu phụ / nhà cung cấp luôn ở vị thế bảo vệ quyền lợi Bên A (VNCN E&C).
 - Báo giá của nhà thầu chỉ để tham khảo đầu việc; điều kiện thương mại trong báo giá (tạm ứng, thanh toán…) không áp dụng nếu không đưa vào hợp đồng.
