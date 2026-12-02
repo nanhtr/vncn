@@ -40,9 +40,10 @@ Mẫu gốc: `01. DỰ ÁN NOXH - YÊN SỞ/01. DỰ ÁN NOXH - ÁNH/03. HỢP �
 ## Chỉ đạo lãnh đạo: Công tác chuẩn bị thi công
 - Bên B chịu trách nhiệm toàn bộ: khảo sát hiện trạng, lập phương án, thiết kế biện pháp, thi công, duy tu, tháo dỡ, hoàn trả mặt bằng. Bên A chỉ giao việc, cung cấp thông tin hiện trạng, xem xét phê duyệt.
 - Phạm vi gồm (không giới hạn): san gạt/xử lý nền sàn thao tác; đường tạm công vụ (lót tôn, đá dăm, cừ tràm…); cấp điện 3 pha, cấp nước thi công; thoát nước, hố thu/hố lắng bùn trào; mặt bằng tập kết (silo, trạm trộn, kho, lán trại); rào chắn, biển báo, chiếu sáng; mốc phụ.
-- Chi phí chia 2 nhóm: Nhóm 1 (biện pháp thông thường của nhà thầu) đã gồm trong đơn giá; Nhóm 2 (hiện trạng công trường chưa có/chưa đáp ứng) thanh toán theo Phụ lục phát sinh trên cơ sở phương án, khối lượng, dự toán Bên A duyệt.
+- Chi phí: KHÔNG chia "Nhóm 1/Nhóm 2". Viết theo nguyên tắc: giá HĐ đã gồm khảo sát, phương án và công tác chuẩn bị thông thường của nhà thầu (liệt kê); hạng mục hiện trạng công trường chưa có/chưa đáp ứng phải đầu tư thêm thì Bên B làm và được thanh toán bổ sung theo Phụ lục, kèm "Điều kiện thanh toán bổ sung".
 - Bảo vệ Bên A, không thừa không thiếu, không lãng phí: phương án tối ưu, tận dụng hạ tầng sẵn có và vật liệu luân chuyển (chỉ tính thuê/khấu hao); đơn giá theo HĐ hoặc định mức/≥03 báo giá; khối lượng không vượt phụ lục; Bên A được điều chỉnh quy mô, chọn phương án rẻ hơn, giao đơn vị khác; khảo sát thiếu sót do Bên B chịu; làm trước khi có phê duyệt thì Bên B tự chịu.
 
 ## Nguyên tắc nội dung
+- Vật tư Bên A cấp (xi măng…): để trống chủng loại (………), không ghi sẵn mác/loại.
 - Soạn hợp đồng thầu phụ / nhà cung cấp luôn ở vị thế bảo vệ quyền lợi Bên A (VNCN E&C).
 - Báo giá của nhà thầu chỉ để tham khảo đầu việc; điều kiện thương mại trong báo giá (tạm ứng, thanh toán…) không áp dụng nếu không đưa vào hợp đồng.
