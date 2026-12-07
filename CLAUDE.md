@@ -30,7 +30,7 @@ Người dùng là cán bộ BCH Yên Sở (VNCN E&C), xưng "tao – mày". Lã
 - Pháp nhân: Công ty CP Xây dựng Phục Hưng Holdings; Tầng 1, Tháp A, Tòa nhà CT2 (The Light), đường Tố Hữu, P. Đại Mỗ, Hà Nội; MST 0101311315; TK 125.00000.18 BIDV – CN Đông Đô. Bản ký chưa có trong repo (chỉ có dự thảo 12/10, 14/10 – số điều có thể khác bản ký).
 - Đã có PL01 với PH (nguồn điện 800A/2000A, theo form của người khác).
 - Dự thảo HĐ PH đã có nghĩa vụ "chuẩn bị đường công vụ" (Biểu 02 mục 2) và "đường tạm cho xe trộn, xe bơm, xe tải" (Biểu 03 mục 4.10) trong giá HĐ → phụ lục mới phải chặn thanh toán trùng. Phát sinh: Điều 13 (đơn giá phát sinh ≤ đơn giá CĐT duyệt cho Bên A − 15%); phạt: Điều 18.
-- Chủ trương 12/2026: thanh lý HĐ Hoàng Minh, khoán toàn bộ đường công vụ cho PH (khoán trọn gói, PH chịu toàn bộ trách nhiệm). PL02 dự thảo 07/12/2026 trong `03. PHỤC HƯNG - PHẦN NGẦM/06. PL02 ĐƯỜNG CÔNG VỤ` – giá trị khoán còn để trống.
+- Chủ trương 12/2026: thanh lý HĐ Hoàng Minh, giao toàn bộ đường công vụ cho PH theo hình thức trọn gói, PH chịu toàn bộ trách nhiệm (KHÔNG dùng từ "khoán" trong văn bản, dùng "trọn gói"). PL02 dự thảo 07/12/2026 trong `03. PHỤC HƯNG - PHẦN NGẦM/06. PL02 ĐƯỜNG CÔNG VỤ` – giá trị trọn gói còn để trống.
 
 ## Hồ sơ đã làm (thư mục `04. HOÀNG MINH - ĐÀO ĐẤT` và `3. DỰ THẢO HĐ`, `4. TỜ TRÌNH`)
 - R10.2, R11 (track changes trên bản AQ), báo cáo rà soát 3 dự thảo (10/10), so sánh bản chốt ký với bản AQ và báo cáo (12/10).
