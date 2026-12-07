@@ -43,6 +43,11 @@ Mẫu gốc: `01. DỰ ÁN NOXH - YÊN SỞ/01. DỰ ÁN NOXH - ÁNH/03. HỢP �
 - Chi phí: KHÔNG chia "Nhóm 1/Nhóm 2". Viết theo nguyên tắc: giá HĐ đã gồm khảo sát, phương án và công tác chuẩn bị thông thường của nhà thầu (liệt kê); hạng mục hiện trạng công trường chưa có/chưa đáp ứng phải đầu tư thêm thì Bên B làm và được thanh toán bổ sung theo Phụ lục, kèm "Điều kiện thanh toán bổ sung".
 - Bảo vệ Bên A, không thừa không thiếu, không lãng phí: phương án tối ưu, tận dụng hạ tầng sẵn có và vật liệu luân chuyển (chỉ tính thuê/khấu hao); đơn giá theo HĐ hoặc định mức/≥03 báo giá; khối lượng không vượt phụ lục; Bên A được điều chỉnh quy mô, chọn phương án rẻ hơn, giao đơn vị khác; khảo sát thiếu sót do Bên B chịu; làm trước khi có phê duyệt thì Bên B tự chịu.
 
+## Xuất file Excel
+- Mỗi lần xuất Excel: file phải in được và in đẹp ngay khi bấm Ctrl+P, không cần chỉnh tay.
+- Claude tự quyết định theo nội dung từng sheet: khổ A4 hoặc A3, dọc hoặc ngang, lề, độ rộng cột, chiều cao dòng, ngắt trang, lặp tiêu đề, số trang — miễn chữ in ra đọc rõ, không cắt chữ, không tràn cột, không cắt ngang bảng.
+- Trước khi gửi phải in thử ra PDF, xem từng trang, sửa đến khi đẹp; gửi kèm bản PDF in thử. Dùng A3 thì báo lại.
+
 ## Nguyên tắc nội dung
 - Vật tư Bên A cấp (xi măng…): để trống chủng loại (………), không ghi sẵn mác/loại.
 - Soạn hợp đồng thầu phụ / nhà cung cấp luôn ở vị thế bảo vệ quyền lợi Bên A (VNCN E&C).
