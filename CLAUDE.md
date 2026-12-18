@@ -43,4 +43,4 @@ Người dùng là cán bộ BCH Yên Sở (VNCN E&C), xưng "tao – mày". Lã
 - Người dùng: Trương Ngọc Ánh, Thư ký – Ban 2. Sếp giao việc cho người dùng, người dùng làm trực tiếp với Claude → mọi việc làm trong phiên đều là việc của người dùng để chấm KPI ngày.
 - **Mỗi khi xong một việc** (kể cả việc chỉ trả lời trong chat, không ra file), ghi thêm 1 dòng vào `kpi/nhat-ky/<yyyy-mm-dd>.md` (ngày giờ Việt Nam) rồi commit cùng kết quả:
   `| <giờ> | <người giao, nếu người dùng nói> | <việc, bắt đầu bằng động từ> | <ĐVT + số lượng> | <file kết quả / số văn bản> | <Xong / Đang làm / Chờ ...> |`
-- Tác vụ "KPI ngày VNCN" chạy 16:18 thứ 2–7, đọc nhật ký + commit trong ngày, lập phiếu theo `kpi/HUONG_DAN_KPI_NGAY.md`, gửi PDF/Excel cho người dùng.
+- Tác vụ "KPI ngày VNCN" chạy 16:18 thứ 2–6, đọc nhật ký + commit trong ngày, lập phiếu theo `kpi/HUONG_DAN_KPI_NGAY.md`, gửi PDF/Excel cho người dùng.
