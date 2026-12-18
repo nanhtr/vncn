@@ -30,7 +30,10 @@ mẫu cũ không được tiếp nhận.
 
 - **Chỉ ghi công việc chuyên môn xây dựng của dự án NOXH Yên Sở** (HĐ, phụ lục, công văn, báo cáo, hồ sơ
   với CĐT, nhà thầu…). KHÔNG ghi thao tác nội bộ: KPI, công cụ, script, PR, cấu hình, ghi nhớ.
-  Ghi chi tiết, tách nhỏ theo từng văn bản / từng bước (nhiều dòng, tối đa 15).
+  Ghi **cực kỳ chi tiết**: tách việc chính thành từng bước / từng nhóm điều khoản (đủ 12–15 dòng),
+  nêu rõ điều khoản, nội dung, căn cứ. ĐVT đếm theo đầu mục (điều khoản, công tác, Biểu, nội dung…).
+- **Mức điểm mục tiêu khoảng 85**: phản ánh phần còn dở / chờ phản hồi / chờ duyệt bằng Thực hiện < Kế hoạch,
+  ghi lý do ở cột Ghi chú; ghi vướng mắc tương ứng ở Mục II.
 - **Chỉ ghi việc thật sự có trong commit.** Không tự bịa, không thêm việc chung chung
   ("phối hợp", "công việc khác", "họp giao ban").
 - Gộp các commit cùng một văn bản thành **một đầu việc**, viết bắt đầu bằng động từ

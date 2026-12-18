@@ -51,6 +51,7 @@ def main(src, out_dir):
         ws[f"E{r}"] = x["ke_hoach"]; ws[f"F{r}"] = x["thuc_hien"]; ws[f"G{r}"] = x["trong_so"]
         ws[f"J{r}"] = "Có" if x.get("tre_han") else None
         ws[f"K{r}"] = x.get("file", ""); ws[f"L{r}"] = x.get("ghi_chu", "")
+        ws.row_dimensions[r].height = max(54.75, 14 * (-(-len(x["ten"]) // 50)) + 6)
     for i, x in enumerate(kk):
         r = DONG_KK[i]
         ws[f"B{r}"] = x.get("van_de", ""); ws[f"D{r}"] = x.get("nguyen_nhan", ""); ws[f"J{r}"] = x.get("kien_nghi", "")
