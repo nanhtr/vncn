@@ -59,7 +59,7 @@ def main(src, out_dir):
         ws[f"B{r}"] = x["ten"]; ws[f"C{r}"] = x.get("loai", "Chính"); ws[f"D{r}"] = x["dvt"]
         ws[f"E{r}"] = x["ke_hoach"]; ws[f"F{r}"] = x.get("trong_so")
         ws[f"G{r}"] = x.get("thoi_han", ""); ws[f"I{r}"] = x.get("nguoi_giao", ""); ws[f"K{r}"] = x.get("ghi_chu", "")
-        ws.row_dimensions[r].height = 30
+        ws.row_dimensions[r].height = max(30, 14 * (-(-len(x["ten"]) // 55)) + 4)
     ws["D57"] = "NGƯỜI LẬP BÁO CÁO"
     ws["D61"] = d["ho_ten"]
     from openpyxl.styles import Font
