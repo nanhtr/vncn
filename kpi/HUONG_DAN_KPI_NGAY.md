@@ -43,8 +43,12 @@ mẫu cũ không được tiếp nhận.
 - Cột File đính kèm: tên file chính trong repo. Cột Ghi chú: nguyên nhân chưa đạt (nếu có).
 - Số lỗi, số lần vắng giao ban, điểm quản lý điều chỉnh để **0** (người dùng/quản lý tự nhập).
 - **Mục II**: chỉ ghi vướng mắc thấy rõ trong commit (ví dụ "chờ PH phản hồi"); không có thì để trống.
-- **Mục III – kế hoạch ngày làm việc tiếp theo**: các việc còn dở, đang chờ phản hồi hoặc bước tiếp theo
-  hợp lý của việc hôm nay. Có ĐVT, kế hoạch, trọng số dự kiến (tổng 100%), thời hạn.
+- **Mục III – kế hoạch ngày làm việc tiếp theo** (thứ 6 → thứ 2): chỉ lấy từ (1) việc nhật ký ghi
+  "Đang làm" / "Chờ …", (2) việc người dùng đã nói sẽ làm, (3) bước tiếp theo trực tiếp của việc hôm nay.
+  Không tự suy ra việc từ CLAUDE.md hay việc cũ. Có ĐVT, kế hoạch, trọng số dự kiến (tổng 100%), thời hạn.
+  Không có gì chắc chắn thì để trống Mục III và nhắc người dùng bổ sung.
+- **Không đưa vào phiếu** việc lập/gửi chính phiếu KPI ngày (kể cả ở Mục III).
+- Trạng thái trong nhật ký có thể cũ (ví dụ "Chờ merge"): đối chiếu repo, ghi theo thực tế.
 - Không có commit nào trong ngày → **không lập phiếu**, chỉ báo cho người dùng.
 
 ## Xuất kết quả
@@ -54,8 +58,11 @@ mẫu cũ không được tiếp nhận.
    → tạo `KPI_Ngay_<yyyy-mm-dd>.xlsx`, `.pdf`, `.md`.
 2. Gửi **file PDF và Excel** cho người dùng (SendUserFile, status `proactive`), kèm 3–5 dòng tóm tắt:
    số việc, điểm, việc cần người dùng kiểm tra lại.
-3. Chỉ commit file `.md` (file `.xlsx`, `.pdf` đi qua Git LFS, mạng có thể chặn) rồi push lên nhánh
-   được giao cho phiên. Push lỗi thì báo lại, không thử cách khác.
+3. Chỉ commit file `.md` (file `.xlsx`, `.pdf` đi qua Git LFS, mạng có thể chặn) rồi push.
+   Push lỗi thì báo lại, không thử cách khác.
+
+Tác vụ "KPI ngày VNCN" chạy trong chính phiên làm việc chính của người dùng (phiên có quyền push repo),
+16:18 thứ 2 – thứ 6, giờ Việt Nam.
 
 ## Cấu trúc JSON
 
