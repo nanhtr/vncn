@@ -46,13 +46,22 @@ def cao(*pairs, toi_thieu=30):
     return max(toi_thieu, LH * max(lines(t, w) for t, w in pairs) + PAD)
 
 
-GON = False  # bản 1 trang: dòng thấp hơn
+GON = False  # bản gọn: dòng thấp hơn
+DOC = True   # khổ dọc (mặc định); JSON "kho": "ngang" để in khổ ngang
+# số ký tự trên 1 dòng của từng ô (khổ ngang, khổ dọc)
+CW_NGANG = dict(nhom=150, ten=52, ghi_chu=30, file=20, dvt=13, kk1=62, kk2=62, kk3=54, kh=52, kh_gc=50, kh_ng=18, hop=50)
+CW_DOC = dict(nhom=150, ten=43, ghi_chu=18, file=14, dvt=10, kk1=50, kk2=48, kk3=40, kh=42, kh_gc=32, kh_ng=12, hop=42)
+CW = CW_NGANG
+RONG_DOC = dict(A=2, B=41, C=8, D=10, E=7, F=7, G=7, H=8, I=7, J=6, K=14, L=17)
 
 
 def main(src, out_dir):
     d = json.load(open(src, encoding="utf-8"))
-    global LH, PAD, GON
-    if d.get("mot_trang"):
+    global LH, PAD, GON, DOC, CW
+    DOC = d.get("kho", "doc") != "ngang"
+    if DOC:
+        LH, PAD, GON, CW = 14.5, 6, True, CW_DOC
+    elif d.get("mot_trang"):
         LH, PAD, GON = 17, 5, True
     cv, kk, kh = d.get("cong_viec", []), d.get("kho_khan", []), d.get("ke_hoach", [])
     viec = [x for x in cv if not x.get("nhom")]
@@ -67,7 +76,7 @@ def main(src, out_dir):
     ws = wb["PHIẾU KPI CÁ NHÂN"]
 
     # ---- Phần đầu phiếu (dòng 1–18 giữ nguyên mẫu)
-    for c, w in dict(B=60, D=18, K=30, L=36).items():
+    for c, w in (RONG_DOC if DOC else dict(B=60, D=18, K=30, L=36)).items():
         ws.column_dimensions[c].width = w
     nhan = copy.copy(ws["F4"]._style)
     gt = copy.copy(ws["C5"]._style)
@@ -77,14 +86,15 @@ def main(src, out_dir):
         for c in "FGHIJKL":
             ws[f"{c}{r}"].value = None
         if lab:
-            ws[f"F{r}"]._style = copy.copy(nhan); ws[f"F{r}"] = lab
-            ws.merge_cells(f"F{r}:G{r}")
+            ws[f"E{r}"].value = None
+            ws[f"E{r}"]._style = copy.copy(nhan); ws[f"E{r}"] = lab
+            ws.merge_cells(f"E{r}:G{r}")
             for c in "HIJKL":
                 ws[f"{c}{r}"]._style = copy.copy(gt)
             ws[f"H{r}"] = val
             ws.merge_cells(f"H{r}:L{r}")
-        ws.row_dimensions[r].height = 24
-        for c in "BCFH":
+        ws.row_dimensions[r].height = 18 if DOC else 24
+        for c in "BCEH":
             a = copy.copy(ws[f"{c}{r}"].alignment)
             ws[f"{c}{r}"].alignment = Alignment(horizontal="left", vertical="center",
                                                 indent=1 if c in "CH" else 0, wrap_text=False)
@@ -100,9 +110,11 @@ def main(src, out_dir):
     for r in range(8, 16):
         a = ws[f"B{r}"].alignment
         ws[f"B{r}"].alignment = Alignment(horizontal="left", vertical="center", wrap_text=True, indent=1)
-        ws.row_dimensions[r].height = max(ws.row_dimensions[r].height or 0, 26)
-    ws.row_dimensions[10].height = 44
-    ws.row_dimensions[18].height = 44
+        ws.row_dimensions[r].height = cao((ws[f"B{r}"].value, 40), toi_thieu=20) if DOC \
+            else max(ws.row_dimensions[r].height or 0, 26)
+    if not DOC:
+        ws.row_dimensions[10].height = 44
+    ws.row_dimensions[18].height = 48 if DOC else 44
     ws["C11"] = d.get("so_loi", 0); ws["C12"] = d.get("so_vang", 0)
     ws["C14"] = d.get("dieu_chinh", 0); ws["D14"] = d.get("ly_do", "")
 
@@ -139,7 +151,7 @@ def main(src, out_dir):
     dau = r
     for x in cv:
         if x.get("nhom"):
-            dat(r, "viec", {"B": x["ten"]}, height=cao((x["ten"], 150), toi_thieu=28))
+            dat(r, "viec", {"B": x["ten"]}, height=cao((x["ten"], CW["nhom"]), toi_thieu=28))
             for c in COLS[1:]:
                 ws[f"{c}{r}"].fill = NHOM_FILL
             ws[f"B{r}"].font = Font(name=TNR, size=14, bold=True)
@@ -153,7 +165,7 @@ def main(src, out_dir):
                 "I": f'=IF(H{r}="","",G{r}*H{r}*100)',
                 "J": "Có" if x.get("tre_han") else None,
                 "K": x.get("file", ""), "L": x.get("ghi_chu", ""),
-            }, height=cao((x["ten"], 52), (x.get("ghi_chu"), 30), (x.get("file"), 20), (x["dvt"], 13)))
+            }, height=cao((x["ten"], CW["ten"]), (x.get("ghi_chu"), CW["ghi_chu"]), (x.get("file"), CW["file"]), (x["dvt"], CW["dvt"])))
             ws[f"B{r}"].alignment = Alignment(horizontal="left", vertical="center", wrap_text=True, indent=1)
         r += 1
     cuoi = r - 1
@@ -164,12 +176,15 @@ def main(src, out_dir):
     ws["C10"] = f'=COUNTIF(J{dau}:J{cuoi},"Có")'
     r += 2
 
-    # ---- Mục II
+    # ---- Mục II (khổ dọc: sang trang mới để Mục II, III và phần ký liền một trang)
+    if DOC:
+        from openpyxl.worksheet.pagebreak import Break
+        ws.row_breaks.append(Break(id=r - 1))
     dat(r, "tieude2"); r += 1
     dat(r, "dau2"); r += 1
     for i in range(max(len(kk), 1 if d.get('mot_trang') else 3)):
         x = kk[i] if i < len(kk) else {}
-        h = cao((x.get("van_de"), 62), (x.get("nguyen_nhan"), 62), (x.get("kien_nghi"), 54))
+        h = cao((x.get("van_de"), CW["kk1"]), (x.get("nguyen_nhan"), CW["kk2"]), (x.get("kien_nghi"), CW["kk3"]))
         dat(r, "dong2", {"B": x.get("van_de"), "D": x.get("nguyen_nhan"), "J": x.get("kien_nghi")}, height=h)
         r += 1
     r += 1
@@ -180,7 +195,7 @@ def main(src, out_dir):
     dau3 = r
     for i in range(max(len(kh), 1 if d.get('mot_trang') else 5)):
         x = kh[i] if i < len(kh) else {}
-        h = cao((x.get("ten"), 52), (x.get("ghi_chu"), 50), (x.get("nguoi_giao"), 18)) if x else 26
+        h = cao((x.get("ten"), CW["kh"]), (x.get("ghi_chu"), CW["kh_gc"]), (x.get("nguoi_giao"), CW["kh_ng"])) if x else 26
         dat(r, "dong3", {"B": x.get("ten"), "C": x.get("loai", "Chính") if x else None, "D": x.get("dvt"),
                          "E": x.get("ke_hoach"), "F": x.get("trong_so"), "G": x.get("thoi_han"),
                          "I": x.get("nguoi_giao"), "K": x.get("ghi_chu")}, height=h)
@@ -213,6 +228,18 @@ def main(src, out_dir):
         ws[f"{c}{r-4}"].alignment = Alignment(horizontal="center")
         ws[f"{c}{r-5}"].alignment = Alignment(horizontal="center")
 
+    # ---- Khổ dọc: chữ 14 → 11 cho vừa bề ngang A4 dọc, dòng tiêu đề bảng cao hơn
+    if DOC:
+        for row in ws.iter_rows(min_row=1, max_row=r + 1):
+            for c in row:
+                if c.font and c.font.sz:
+                    f = copy.copy(c.font)
+                    f.sz = max(8, round(c.font.sz * 11 / 14))
+                    c.font = f
+        for rr in range(19, r):
+            if ws[f"B{rr}"].value in ("Công việc / chỉ tiêu", "Khó khăn, vướng mắc phát sinh"):
+                ws.row_dimensions[rr].height = 44 if ws[f"B{rr}"].value.startswith("Công") else 20
+
     # ---- Ràng buộc nhập liệu theo phạm vi mới
     ws.data_validations.dataValidation = []
     def dv(rng, **kw):
@@ -230,8 +257,19 @@ def main(src, out_dir):
 
     ws.print_area = f"A1:L{r + 1}"
     ws.page_setup.paperSize = ws.PAPERSIZE_A4
-    ws.page_setup.orientation = "landscape"
-    ws.page_setup.fitToWidth = 1; ws.page_setup.fitToHeight = 1 if d.get('mot_trang') else 0
+    ws.page_setup.orientation = "portrait" if DOC else "landscape"
+    if DOC:
+        # logo: neo lại vào góc phải (cột K) đúng tỉ lệ, không bị bóp theo cột hẹp
+        from openpyxl.drawing.spreadsheet_drawing import OneCellAnchor, AnchorMarker
+        from openpyxl.drawing.xdr import XDRPositiveSize2D
+        for im in ws._images:
+            w, h = 150, int(150 * im.height / im.width)
+            im.width, im.height = w, h
+            im.anchor = OneCellAnchor(_from=AnchorMarker(col=10, row=0, colOff=200000, rowOff=50000),
+                                      ext=XDRPositiveSize2D(w * 9525, h * 9525))
+        ws.page_margins.left = ws.page_margins.right = 0.4
+        ws.page_margins.top = ws.page_margins.bottom = 0.5
+    ws.page_setup.fitToWidth = 1; ws.page_setup.fitToHeight = 1 if (d.get('mot_trang') and not DOC) else 0
     ws.sheet_properties.pageSetUpPr.fitToPage = True
 
     os.makedirs(out_dir, exist_ok=True)
