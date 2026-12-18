@@ -82,7 +82,12 @@ def main(src, out_dir):
                                                 indent=1 if c in "CH" else 0, wrap_text=False)
     ws["C4"] = d["ngay_bao_cao"]; ws["C5"] = d["ho_ten"]
     ws["C6"] = d.get("chuc_danh", ""); ws["C7"] = d.get("ky", d["ngay_bao_cao"])
-    ws["D8"] = '=IF(ROUND(C8,4)=1,"Đủ 100%","Phải bảo đảm 100%")'
+    ws["B14"] = "Quản lý điều chỉnh (tối đa ±5 điểm)"  # khớp công thức C15 của mẫu
+    for c in ("D8", "D11", "D12"):  # bỏ chữ gợi ý mờ của mẫu
+        ws[c].value = None
+    ws["D15"] = '=IF(C15="","",IF(C15>=95,"AA",IF(C15>=80,"A",IF(C15>=70,"B",IF(C15>=50,"C","D")))))'
+    ws["D15"].font = copy.copy(ws["C15"].font)
+    ws["D15"].alignment = Alignment(horizontal="center", vertical="center")
     ws["K18"] = "File đính kèm (nếu có)"
     for r in range(8, 16):
         a = ws[f"B{r}"].alignment
