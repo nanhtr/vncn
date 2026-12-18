@@ -30,6 +30,8 @@ mẫu cũ không được tiếp nhận.
 
 - **Chỉ ghi công việc chuyên môn xây dựng của dự án NOXH Yên Sở** (HĐ, phụ lục, công văn, báo cáo, hồ sơ
   với CĐT, nhà thầu…). KHÔNG ghi thao tác nội bộ: KPI, công cụ, script, PR, cấu hình, ghi nhớ.
+  KHÔNG ghi việc thuần định dạng/trình bày (đánh số, thụt lề, đổi số phụ lục, thay thuật ngữ, rút gọn trang,
+  lập bản track changes, chuẩn hóa format) – chỉ ghi nội dung chuyên môn: soạn, rà soát, đối chiếu, siết điều khoản, trình duyệt.
   Ghi **siêu chi tiết, chia nhóm**: mỗi việc lớn là 1 dòng nhóm ("1. HĐKT cọc CDM…", `"nhom": true`),
   bên dưới diễn giải thành các mục nhỏ đánh số 1.1, 1.2… theo đúng trình tự làm (không giới hạn số dòng,
   mẫu chỉ là mẫu – thường 30–45 dòng),

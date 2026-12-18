@@ -9,7 +9,7 @@ Mục I, II, III không giới hạn số dòng: phần từ dòng 19 trở xu�
 kiểu dáng của mẫu, công thức tính điểm giữ nguyên. Dòng có "nhom": true là dòng nhóm
 (đầu mục lớn, không chấm điểm). Cấu trúc JSON xem kpi/HUONG_DAN_KPI_NGAY.md.
 """
-import base64, copy, io, json, os, shutil, subprocess, sys, warnings
+import base64, copy, re, io, json, os, shutil, subprocess, sys, warnings
 from datetime import datetime
 from openpyxl import load_workbook
 from openpyxl.styles import Alignment, Font, PatternFill
@@ -23,7 +23,25 @@ TNR = "Times New Roman"
 
 
 def lines(text, width):
-    return max(1, -(-len(str(text or "")) // width))
+    """Số dòng ước tính khi xuống dòng theo từ trong ô rộng `width` ký tự."""
+    n = 0
+    for para in str(text or "").split("\n"):
+        cur = 0
+        n += 1
+        for w in para.split():
+            if cur and cur + 1 + len(w) > width:
+                n += 1
+                cur = len(w)
+            else:
+                cur += (1 if cur else 0) + len(w)
+    return max(1, n)
+
+
+LH, PAD = 18, 10  # chiều cao 1 dòng chữ 14pt và phần đệm trên/dưới (pt)
+
+
+def cao(*pairs, toi_thieu=30):
+    return max(toi_thieu, LH * max(lines(t, w) for t, w in pairs) + PAD)
 
 
 def main(src, out_dir):
@@ -41,10 +59,37 @@ def main(src, out_dir):
     ws = wb["PHIẾU KPI CÁ NHÂN"]
 
     # ---- Phần đầu phiếu (dòng 1–18 giữ nguyên mẫu)
-    ws["C4"] = d["ngay_bao_cao"]; ws["G4"] = d.get("loai_ky", "Ngày")
-    ws["C5"] = d["ho_ten"]; ws["G5"] = d.get("du_an", "")
-    ws["C6"] = d.get("chuc_danh", ""); ws["G6"] = d.get("quan_ly", "")
-    ws["C7"] = d.get("ky", d["ngay_bao_cao"])
+    for c, w in dict(B=60, D=18, K=26, L=36).items():
+        ws.column_dimensions[c].width = w
+    nhan = copy.copy(ws["F4"]._style)
+    gt = copy.copy(ws["C5"]._style)
+    for r, (lab, val) in zip(range(4, 8), [("Loại kỳ:", d.get("loai_ky", "Ngày")),
+                                            ("Dự án / Bộ phận:", d.get("du_an", "")),
+                                            ("Quản lý trực tiếp:", d.get("quan_ly", "")), (None, None)]):
+        for c in "FGHIJKL":
+            ws[f"{c}{r}"].value = None
+        if lab:
+            ws[f"F{r}"]._style = copy.copy(nhan); ws[f"F{r}"] = lab
+            ws.merge_cells(f"F{r}:G{r}")
+            for c in "HIJKL":
+                ws[f"{c}{r}"]._style = copy.copy(gt)
+            ws[f"H{r}"] = val
+            ws.merge_cells(f"H{r}:L{r}")
+        ws.row_dimensions[r].height = 24
+        for c in "BCFH":
+            a = copy.copy(ws[f"{c}{r}"].alignment)
+            ws[f"{c}{r}"].alignment = Alignment(horizontal="left", vertical="center",
+                                                indent=1 if c in "CH" else 0, wrap_text=False)
+    ws["C4"] = d["ngay_bao_cao"]; ws["C5"] = d["ho_ten"]
+    ws["C6"] = d.get("chuc_danh", ""); ws["C7"] = d.get("ky", d["ngay_bao_cao"])
+    ws["D8"] = '=IF(ROUND(C8,4)=1,"Đủ 100%","Phải bảo đảm 100%")'
+    ws["K18"] = "File đính kèm (nếu có)"
+    for r in range(8, 16):
+        a = ws[f"B{r}"].alignment
+        ws[f"B{r}"].alignment = Alignment(horizontal="left", vertical="center", wrap_text=True, indent=1)
+        ws.row_dimensions[r].height = max(ws.row_dimensions[r].height or 0, 26)
+    ws.row_dimensions[10].height = 44
+    ws.row_dimensions[18].height = 44
     ws["C11"] = d.get("so_loi", 0); ws["C12"] = d.get("so_vang", 0)
     ws["C14"] = d.get("dieu_chinh", 0); ws["D14"] = d.get("ly_do", "")
 
@@ -81,7 +126,7 @@ def main(src, out_dir):
     dau = r
     for x in cv:
         if x.get("nhom"):
-            dat(r, "viec", {"B": x["ten"]}, height=max(22, 20 * lines(x["ten"], 110) + 8))
+            dat(r, "viec", {"B": x["ten"]}, height=cao((x["ten"], 150), toi_thieu=28))
             for c in COLS[1:]:
                 ws[f"{c}{r}"].fill = NHOM_FILL
             ws[f"B{r}"].font = Font(name=TNR, size=14, bold=True)
@@ -95,8 +140,7 @@ def main(src, out_dir):
                 "I": f'=IF(H{r}="","",G{r}*H{r}*100)',
                 "J": "Có" if x.get("tre_han") else None,
                 "K": x.get("file", ""), "L": x.get("ghi_chu", ""),
-            }, height=max(30, 14 * max(lines(x["ten"], 50), lines(x.get("ghi_chu"), 24),
-                                         lines(x.get("file"), 16)) + 6))
+            }, height=cao((x["ten"], 52), (x.get("ghi_chu"), 30), (x.get("file"), 20), (x["dvt"], 13)))
             ws[f"B{r}"].alignment = Alignment(horizontal="left", vertical="center", wrap_text=True, indent=1)
         r += 1
     cuoi = r - 1
@@ -112,8 +156,7 @@ def main(src, out_dir):
     dat(r, "dau2"); r += 1
     for i in range(max(len(kk), 3)):
         x = kk[i] if i < len(kk) else {}
-        h = max(30, 14 * max(lines(x.get("van_de"), 30), lines(x.get("nguyen_nhan"), 40),
-                             lines(x.get("kien_nghi"), 30)) + 6)
+        h = cao((x.get("van_de"), 62), (x.get("nguyen_nhan"), 62), (x.get("kien_nghi"), 54))
         dat(r, "dong2", {"B": x.get("van_de"), "D": x.get("nguyen_nhan"), "J": x.get("kien_nghi")}, height=h)
         r += 1
     r += 1
@@ -124,7 +167,7 @@ def main(src, out_dir):
     dau3 = r
     for i in range(max(len(kh), 5)):
         x = kh[i] if i < len(kh) else {}
-        h = max(30, 14 * lines(x.get("ten"), 50) + 6) if x else 22
+        h = cao((x.get("ten"), 52), (x.get("ghi_chu"), 50), (x.get("nguoi_giao"), 18)) if x else 26
         dat(r, "dong3", {"B": x.get("ten"), "C": x.get("loai", "Chính") if x else None, "D": x.get("dvt"),
                          "E": x.get("ke_hoach"), "F": x.get("trong_so"), "G": x.get("thoi_han"),
                          "I": x.get("nguoi_giao"), "K": x.get("ghi_chu")}, height=h)
@@ -134,11 +177,24 @@ def main(src, out_dir):
     cuoi3 = r - 1
     r += 2
 
+    # ---- Chữ không sát viền ô: thụt 1 ký tự cho ô chữ căn trái, mọi ô đều xuống dòng, căn giữa theo chiều dọc
+    for row in ws.iter_rows(min_row=19, max_row=r):
+        for c in row:
+            if c.value is None:
+                continue
+            a = c.alignment
+            trai = a.horizontal in (None, "general", "left") and not isinstance(c.value, (int, float)) \
+                and not re.fullmatch(r"\d{1,2}/\d{1,2}/\d{4}", str(c.value))
+            if isinstance(c.value, str) and c.value.startswith("="):
+                trai = False
+            c.alignment = Alignment(horizontal="left" if trai else (a.horizontal or "center"),
+                                    vertical="center", wrap_text=True, indent=1 if trai else 0)
+
     # ---- Ký tên
     dat(r, "ky", {"D": "NGƯỜI LẬP BÁO CÁO", "K": "QUẢN LÝ TRỰC TIẾP DUYỆT"}); r += 1
     dat(r, "ky2", {"D": "(Ký, ghi rõ họ tên)", "K": "(Ký, ghi rõ họ tên)"}); r += 4
     ws[f"D{r}"] = d["ho_ten"]
-    ws[f"D{r}"].font = Font(name=TNR, size=11, bold=True)
+    ws[f"D{r}"].font = Font(name=TNR, size=14, bold=True)
     ws[f"D{r}"].alignment = Alignment(horizontal="center")
     for c in "DK":
         ws[f"{c}{r-4}"].alignment = Alignment(horizontal="center")
@@ -160,7 +216,6 @@ def main(src, out_dir):
     dv("C14", type="decimal", formula1="-5", formula2="5")
 
     ws.print_area = f"A1:L{r + 1}"
-    ws.print_title_rows = "18:18"
     ws.page_setup.paperSize = ws.PAPERSIZE_A4
     ws.page_setup.orientation = "landscape"
     ws.page_setup.fitToWidth = 1; ws.page_setup.fitToHeight = 0
