@@ -30,7 +30,9 @@ mẫu cũ không được tiếp nhận.
 
 - **Chỉ ghi công việc chuyên môn xây dựng của dự án NOXH Yên Sở** (HĐ, phụ lục, công văn, báo cáo, hồ sơ
   với CĐT, nhà thầu…). KHÔNG ghi thao tác nội bộ: KPI, công cụ, script, PR, cấu hình, ghi nhớ.
-  Ghi **cực kỳ chi tiết**: tách việc chính thành từng bước / từng nhóm điều khoản (đủ 12–15 dòng),
+  Ghi **siêu chi tiết, chia nhóm**: mỗi việc lớn là 1 dòng nhóm ("1. HĐKT cọc CDM…", `"nhom": true`),
+  bên dưới diễn giải thành các mục nhỏ đánh số 1.1, 1.2… theo đúng trình tự làm (không giới hạn số dòng,
+  mẫu chỉ là mẫu – thường 30–45 dòng),
   nêu rõ điều khoản, nội dung, căn cứ. ĐVT đếm theo đầu mục (điều khoản, công tác, Biểu, nội dung…).
 - **Mức điểm mục tiêu khoảng 85**: phản ánh phần còn dở / chờ phản hồi / chờ duyệt bằng Thực hiện < Kế hoạch,
   ghi lý do ở cột Ghi chú; ghi vướng mắc tương ứng ở Mục II.
@@ -79,6 +81,7 @@ Tác vụ "KPI ngày VNCN" chạy trong chính phiên làm việc chính của n
   "ho_ten": "Trương Ngọc Ánh", "chuc_danh": "Thư ký – Ban 2",
   "du_an": "Dự án NOXH Yên Sở / Ban 2", "quan_ly": "",
   "cong_viec": [
+    {"nhom": true, "ten": "1. HĐKT thi công cọc CDM – dự án NOXH Yên Sở"},
     {"ten": "...", "loai": "Chính|Phụ|Phát sinh", "dvt": "phụ lục", "ke_hoach": 1, "thuc_hien": 1,
      "trong_so": 0.3, "tre_han": false, "file": "tên file", "ghi_chu": ""}
   ],
@@ -88,3 +91,5 @@ Tác vụ "KPI ngày VNCN" chạy trong chính phiên làm việc chính của n
   "so_loi": 0, "so_vang": 0, "dieu_chinh": 0, "ly_do": ""
 }
 ```
+
+Dòng `"nhom": true` chỉ có `ten` (in đậm, nền xanh, không tính điểm); tổng trọng số các dòng việc = 100%.
