@@ -45,8 +45,9 @@ mẫu cũ không được tiếp nhận.
 - **Mục II**: chỉ ghi vướng mắc thấy rõ trong commit (ví dụ "chờ PH phản hồi"); không có thì để trống.
 - **Mục III – kế hoạch ngày làm việc tiếp theo** (thứ 6 → thứ 2): chỉ lấy từ (1) việc nhật ký ghi
   "Đang làm" / "Chờ …", (2) việc người dùng đã nói sẽ làm, (3) bước tiếp theo trực tiếp của việc hôm nay.
-  Không tự suy ra việc từ CLAUDE.md hay việc cũ. Có ĐVT, kế hoạch, trọng số dự kiến (tổng 100%), thời hạn.
-  Không có gì chắc chắn thì để trống Mục III và nhắc người dùng bổ sung.
+  Người dùng muốn Mục III **đầy đủ, nhiều việc** (8–10 dòng): bổ sung bằng các việc còn dở / đang chờ
+  gần nhất trong repo và phiếu KPI gần nhất (HĐ, phụ lục chờ ký, chờ phản hồi, chờ anh Q quyết…).
+  Có ĐVT, kế hoạch, trọng số dự kiến (tổng 100%), thời hạn, người giao (nếu biết).
 - **Không đưa vào phiếu** việc lập/gửi chính phiếu KPI ngày (kể cả ở Mục III).
 - Trạng thái trong nhật ký có thể cũ (ví dụ "Chờ merge"): đối chiếu repo, ghi theo thực tế.
 - Không có commit nào trong ngày → **không lập phiếu**, chỉ báo cho người dùng.
