@@ -16,6 +16,9 @@ mẫu cũ không được tiếp nhận.
 
 ## Nguồn dữ liệu
 
+0. **Nhật ký công việc** `kpi/nhat-ky/<yyyy-mm-dd>.md` của ngày báo cáo (tìm trên mọi nhánh, gộp các
+   bản): nguồn chính, gồm cả việc không ra file và người giao việc. Cột "Người giao" → cột Người giao /
+   ghi chú trên phiếu.
 1. Công việc trong ngày = các commit trên **mọi nhánh** của repo `nanhtr/vncn` có ngày tác giả là
    ngày báo cáo (giờ Việt Nam):
    `git fetch origin --prune && git log --all --since="<ngày> 00:00 +0700" --until="<ngày> 23:59 +0700" --name-only --pretty='%ad | %s' --date=iso`
