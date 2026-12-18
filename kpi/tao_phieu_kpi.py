@@ -41,11 +41,19 @@ LH, PAD = 18, 10  # chiều cao 1 dòng chữ 14pt và phần đệm trên/dư�
 
 
 def cao(*pairs, toi_thieu=30):
+    if GON:
+        toi_thieu = min(toi_thieu, 22)
     return max(toi_thieu, LH * max(lines(t, w) for t, w in pairs) + PAD)
+
+
+GON = False  # bản 1 trang: dòng thấp hơn
 
 
 def main(src, out_dir):
     d = json.load(open(src, encoding="utf-8"))
+    global LH, PAD, GON
+    if d.get("mot_trang"):
+        LH, PAD, GON = 17, 5, True
     cv, kk, kh = d.get("cong_viec", []), d.get("kho_khan", []), d.get("ke_hoach", [])
     viec = [x for x in cv if not x.get("nhom")]
     if not viec:
@@ -59,7 +67,7 @@ def main(src, out_dir):
     ws = wb["PHIẾU KPI CÁ NHÂN"]
 
     # ---- Phần đầu phiếu (dòng 1–18 giữ nguyên mẫu)
-    for c, w in dict(B=60, D=18, K=26, L=36).items():
+    for c, w in dict(B=60, D=18, K=30, L=36).items():
         ws.column_dimensions[c].width = w
     nhan = copy.copy(ws["F4"]._style)
     gt = copy.copy(ws["C5"]._style)
@@ -159,7 +167,7 @@ def main(src, out_dir):
     # ---- Mục II
     dat(r, "tieude2"); r += 1
     dat(r, "dau2"); r += 1
-    for i in range(max(len(kk), 3)):
+    for i in range(max(len(kk), 1 if d.get('mot_trang') else 3)):
         x = kk[i] if i < len(kk) else {}
         h = cao((x.get("van_de"), 62), (x.get("nguyen_nhan"), 62), (x.get("kien_nghi"), 54))
         dat(r, "dong2", {"B": x.get("van_de"), "D": x.get("nguyen_nhan"), "J": x.get("kien_nghi")}, height=h)
@@ -170,7 +178,7 @@ def main(src, out_dir):
     dat(r, "tieude3"); r += 1
     dat(r, "dau3"); r += 1
     dau3 = r
-    for i in range(max(len(kh), 5)):
+    for i in range(max(len(kh), 1 if d.get('mot_trang') else 5)):
         x = kh[i] if i < len(kh) else {}
         h = cao((x.get("ten"), 52), (x.get("ghi_chu"), 50), (x.get("nguoi_giao"), 18)) if x else 26
         dat(r, "dong3", {"B": x.get("ten"), "C": x.get("loai", "Chính") if x else None, "D": x.get("dvt"),
@@ -223,7 +231,7 @@ def main(src, out_dir):
     ws.print_area = f"A1:L{r + 1}"
     ws.page_setup.paperSize = ws.PAPERSIZE_A4
     ws.page_setup.orientation = "landscape"
-    ws.page_setup.fitToWidth = 1; ws.page_setup.fitToHeight = 0
+    ws.page_setup.fitToWidth = 1; ws.page_setup.fitToHeight = 1 if d.get('mot_trang') else 0
     ws.sheet_properties.pageSetUpPr.fitToPage = True
 
     os.makedirs(out_dir, exist_ok=True)

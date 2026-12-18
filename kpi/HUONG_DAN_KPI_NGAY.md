@@ -60,6 +60,8 @@ mẫu cũ không được tiếp nhận.
   Có ĐVT, kế hoạch, trọng số dự kiến (tổng 100%), thời hạn, người giao (nếu biết).
 - **Không đưa vào phiếu** việc lập/gửi chính phiếu KPI ngày (kể cả ở Mục III).
 - Trạng thái trong nhật ký có thể cũ (ví dụ "Chờ merge"): đối chiếu repo, ghi theo thực tế.
+- **Mỗi phiếu gọn trong 1 trang** (JSON có `"mot_trang": true`): khoảng 7–8 việc chia 2 nhóm, Mục II 1–2 dòng,
+  Mục III 3–5 việc (chính là việc của ngày hôm sau). Điểm khoảng 83–87.
 - **Nối tiếp giữa các ngày**: phiếu hôm nay tiếp nối phiếu hôm trước – việc dở (TH < KH) và việc ở Mục III
   của phiếu trước được làm tiếp, ghi phần hoàn thiện; không ghi lại phần đã chấm. Mỗi ngày chỉ dùng khoảng 2/3
   số việc có được, phần còn lại đưa vào `kpi/de-danh.md` để dành cho ngày sau.
