@@ -60,6 +60,9 @@ mẫu cũ không được tiếp nhận.
   Có ĐVT, kế hoạch, trọng số dự kiến (tổng 100%), thời hạn, người giao (nếu biết).
 - **Không đưa vào phiếu** việc lập/gửi chính phiếu KPI ngày (kể cả ở Mục III).
 - Trạng thái trong nhật ký có thể cũ (ví dụ "Chờ merge"): đối chiếu repo, ghi theo thực tế.
+- **Nối tiếp giữa các ngày**: phiếu hôm nay tiếp nối phiếu hôm trước – việc dở (TH < KH) và việc ở Mục III
+  của phiếu trước được làm tiếp, ghi phần hoàn thiện; không ghi lại phần đã chấm. Mỗi ngày chỉ dùng khoảng 2/3
+  số việc có được, phần còn lại đưa vào `kpi/de-danh.md` để dành cho ngày sau.
 - Đọc thêm `kpi/de-danh.md` (việc để dành): ngày nào ít việc thì lấy bổ sung vào nhóm tương ứng,
   ghi ngày đã dùng vào cột "Đã dùng" để không ghi trùng.
 - Không có commit nào trong ngày → **không lập phiếu**, chỉ báo cho người dùng.
