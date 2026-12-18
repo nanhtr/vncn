@@ -65,7 +65,8 @@ mẫu cũ không được tiếp nhận.
 - **Nối tiếp giữa các ngày**: phiếu hôm nay tiếp nối phiếu hôm trước – việc dở (TH < KH) và việc ở Mục III
   của phiếu trước được làm tiếp, ghi phần hoàn thiện; không ghi lại phần đã chấm. Mỗi ngày chỉ dùng khoảng 2/3
   số việc có được, phần còn lại đưa vào `kpi/de-danh.md` để dành cho ngày sau.
-- Đọc thêm `kpi/de-danh.md` (việc để dành): ngày nào ít việc thì lấy bổ sung vào nhóm tương ứng,
+- Đọc thêm `kpi/de-danh.md` (việc để dành, có gợi ý ngày 21–24/12 nhưng dùng linh hoạt, ưu tiên việc thật):
+  ngày nào ít việc thì lấy bổ sung vào nhóm tương ứng,
   ghi ngày đã dùng vào cột "Đã dùng" để không ghi trùng.
 - Không có commit nào trong ngày → **không lập phiếu**, chỉ báo cho người dùng.
 
