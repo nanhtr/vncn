@@ -39,8 +39,9 @@ Người dùng là cán bộ BCH Yên Sở (VNCN E&C), xưng "tao – mày". Lã
 - **Format chuẩn phụ lục (mặc định của người dùng, theo PL01 HM FINAL)**: A4, lề T/B/P 2 cm, trái 2,75 cm; Times New Roman 12; tiêu đề quốc hiệu → "PHỤ LỤC HỢP ĐỒNG SỐ xx" → (Kèm theo HĐ…) → Về việc → Dự án (đậm, giữa); căn cứ in nghiêng; bảng các bên không viền (BÊN A/BÊN B, Địa chỉ, Điện thoại, MST, Số TK, Đại diện); **mọi cấp đều đánh số tự động của Word (không gõ tay)**: "1." (đề mục in hoa, đậm) / "1.1." / "a)" / "(i)" / gạch "-"; **khoảng ký hiệu → chữ đúng 1 cm** (thụt treo 567): 1.–1.1. chữ ở 1 cm, a) ký hiệu ở 1 cm – chữ ở 2 cm, (i) ký hiệu ở 2 cm – chữ ở 3 cm; đoạn tiếp theo không số thẳng hàng với chữ của cấp trên (Word không có "đ)" tự động nên a–z liên tục); chân trang "Phụ lục xx – <tên> – HĐ số …  Trang N". Dựng bằng docx-js (scratchpad tools/pl03_build.js).
 - Văn phong: câu ngắn, đúng thuật ngữ pháp lý, không lặp lại nội dung đã có trong HĐ gốc (dẫn chiếu điều khoản thay vì chép lại); kiểm tra định dạng kế thừa (tô màu, in đậm) sau khi sửa.
 
-## KPI ngày – ghi nhật ký công việc (bắt buộc, áp dụng từ 18/12/2026)
-- Người dùng: Trương Ngọc Ánh, Thư ký – Ban 2. Sếp giao việc cho người dùng, người dùng làm trực tiếp với Claude → mọi việc làm trong phiên đều là việc của người dùng để chấm KPI ngày.
-- **Mỗi khi xong một việc** (kể cả việc chỉ trả lời trong chat, không ra file), ghi thêm 1 dòng vào `kpi/nhat-ky/<yyyy-mm-dd>.md` (ngày giờ Việt Nam) rồi commit cùng kết quả:
-  `| <giờ> | <người giao, nếu người dùng nói> | <việc, bắt đầu bằng động từ> | <ĐVT + số lượng> | <file kết quả / số văn bản> | <Xong / Đang làm / Chờ ...> |`
-- Tác vụ "KPI ngày VNCN" chạy 16:18 thứ 2–6, đọc nhật ký + commit trong ngày, lập phiếu theo `kpi/HUONG_DAN_KPI_NGAY.md`, gửi PDF/Excel cho người dùng.
+## KPI – lưu nhật ký hằng ngày, đánh giá cuối tháng (áp dụng từ 21/12/2026)
+- Người dùng: Trương Ngọc Ánh, Thư ký – Ban 2. Sếp giao việc cho người dùng, người dùng làm trực tiếp với Claude → mọi việc làm trong phiên đều là việc của người dùng.
+- **Hằng ngày**: mỗi khi xong một việc liên quan dự án NOXH Yên Sở (kể cả việc chỉ trả lời trong chat, việc ngoài repo người dùng kể), ghi 1 dòng vào `kpi/nhat-ky/<yyyy-mm-dd>.md` (giờ Việt Nam) rồi commit cùng kết quả:
+  `| <giờ> | <người giao> | <việc, bắt đầu bằng động từ> | <ĐVT + số lượng> | <file / số văn bản> | <Xong / Đang làm / Chờ ...> |`
+  Không ghi việc nội bộ (KPI, công cụ, script, PR) và việc thuần định dạng.
+- **Không lập phiếu KPI ngày nữa.** Tác vụ "KPI tháng VNCN" chạy 16:18 ngày 30 hằng tháng: lập phiếu KPI tháng + kế hoạch tháng tiếp theo theo `kpi/HUONG_DAN_KPI_THANG.md`, gửi PDF/Excel cho người dùng.

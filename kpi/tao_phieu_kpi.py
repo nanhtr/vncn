@@ -274,7 +274,9 @@ def main(src, out_dir):
 
     os.makedirs(out_dir, exist_ok=True)
     ngay = datetime.strptime(d["ngay_bao_cao"], "%d/%m/%Y").strftime("%Y-%m-%d")
-    base = os.path.join(out_dir, f"KPI_{d.get('loai_ky', 'Ngày').replace('à', 'a')}_{ngay}")
+    import unicodedata
+    loai = unicodedata.normalize("NFD", d.get("loai_ky", "Ngày")).encode("ascii", "ignore").decode()
+    base = os.path.join(out_dir, f"KPI_{loai}_{ngay}")
     wb.save(base + ".xlsx")
 
     # PDF chỉ in sheet phiếu cá nhân

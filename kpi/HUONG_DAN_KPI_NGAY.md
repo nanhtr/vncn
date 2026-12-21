@@ -1,5 +1,8 @@
 # Quy trình lập Phiếu KPI ngày – Trương Ngọc Ánh
 
+> **NGỪNG ÁP DỤNG từ 21/12/2026** – chuyển sang đánh giá tháng: xem `kpi/HUONG_DAN_KPI_THANG.md`.
+> Tài liệu này chỉ còn dùng tham khảo (cấu trúc JSON, cách chạy script).
+
 Tài liệu này là chỉ dẫn cố định cho phiên Claude chạy tự động mỗi ngày làm việc. Áp dụng theo
 thông báo của Phòng Nhân sự & QHCC: dùng mẫu "KPI ngày – tuần – tháng" từ 18/12/2026, phiếu theo
 mẫu cũ không được tiếp nhận.
