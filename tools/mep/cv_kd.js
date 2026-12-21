@@ -16,11 +16,11 @@ const header = new Table({ width: { size: 9071, type: WidthType.DXA }, columnWid
 
 const items = [
   ['Bản vẽ đặt chờ', 'Rà soát hồ sơ thiết kế phần cơ điện đã cung cấp, lập bản vẽ đặt chờ thể hiện đầy đủ vị trí, kích thước, cao độ của mọi chi tiết cơ điện phải chờ sẵn, chôn sẵn trong kết cấu và tường xây; bản vẽ phối hợp với kết cấu, kiến trúc và trình Công ty phê duyệt tối thiểu [……] ngày trước khi đổ bê tông cấu kiện tương ứng.'],
-  ['Vật tư đặt chờ', 'Chuẩn bị vật tư đúng chủng loại, quy cách theo Hồ sơ thiết kế; trình duyệt mẫu kèm CO, CQ; tập kết tại Công trường trước khi nhà thầu kết cấu thi công cốt thép cấu kiện tương ứng.'],
-  ['Nhân lực', 'Bố trí kỹ sư giám sát thường trực và tổ đội thi công đặt chờ tại Công trường, làm việc theo ca, kíp của nhà thầu kết cấu.'],
-  ['Phối hợp thi công', 'Nhận lịch thi công từng sàn từ Ban chỉ huy công trường; định vị, lắp đặt, cố định chắc chắn, bịt kín đầu ống trước khi nghiệm thu cốt thép; cử người trực trong quá trình đổ bê tông để kiểm tra, xử lý dịch chuyển; không làm hư hỏng cốt thép, ván khuôn.'],
-  ['Nghiệm thu, hoàn công', 'Nghiệm thu công tác đặt chờ cùng nghiệm thu cốt thép với Tư vấn giám sát; lập bản vẽ hoàn công vị trí đặt chờ cho từng sàn.'],
-  ['Trách nhiệm', 'Trường hợp thiếu, sai vị trí đặt chờ do lỗi của Quý Công ty, Quý Công ty chịu toàn bộ chi phí khoan, cắt, xử lý kết cấu và thiệt hại tiến độ. Không khoan, cắt kết cấu khi chưa được Công ty và Tư vấn thiết kế chấp thuận bằng văn bản.'],
+  ['Vật tư đặt chờ', 'Chuẩn bị vật tư đúng chủng loại, quy cách theo Hồ sơ thiết kế, có đầy đủ hồ sơ nguồn gốc, chất lượng và được Công ty phê duyệt mẫu; tập kết tại Công trường trước khi thi công cốt thép cấu kiện tương ứng.'],
+  ['Nhân lực', 'Bố trí kỹ sư giám sát và tổ đội thi công thường trực tại Công trường, đủ năng lực và số lượng để đáp ứng tiến độ thi công kết cấu, kể cả làm việc ngoài giờ theo ca của nhà thầu kết cấu.'],
+  ['Phối hợp thi công', 'Triển khai theo lịch thi công kết cấu do Ban chỉ huy công trường điều phối; lắp đặt, cố định chắc chắn và bảo vệ chi tiết đặt chờ trước khi nghiệm thu cốt thép; cử người trực trong suốt quá trình đổ bê tông để kịp thời xử lý sai lệch; không làm ảnh hưởng đến cốt thép, ván khuôn và công việc của nhà thầu kết cấu.'],
+  ['Nghiệm thu, hoàn công', 'Nghiệm thu công tác đặt chờ đồng thời với nghiệm thu cốt thép cấu kiện tương ứng; lập hồ sơ hoàn công vị trí đặt chờ theo từng sàn làm căn cứ thi công các bước tiếp theo.'],
+  ['Trách nhiệm', 'Quý Công ty chịu toàn bộ chi phí khắc phục và thiệt hại tiến độ phát sinh do đặt chờ thiếu, sai hoặc hư hỏng do lỗi của mình; việc khoan, cắt kết cấu chỉ được thực hiện khi có chấp thuận bằng văn bản của Công ty và Tư vấn thiết kế.'],
 ];
 
 const numbering = { config: [{ reference: 'cv', levels: [{ level: 0, format: LevelFormat.DECIMAL, text: '%1.', alignment: AlignmentType.LEFT,
