@@ -45,7 +45,7 @@ const children = [
   P('Trong thời gian hai bên hoàn thiện thương thảo, ký kết hợp đồng thi công hệ thống cơ điện, Công ty CP Đầu tư Xây dựng và Kỹ thuật VNCN E&C có chủ trương giao Quý Công ty chuẩn bị và triển khai công tác đặt chờ cơ điện trong kết cấu theo tiến độ thi công kết cấu, bảo đảm không phải khoan, cắt kết cấu sau này. Đề nghị Quý Công ty thực hiện các nội dung sau:', { indent: FL, align: J, before: 60 }),
   ...items.map(([t, b]) => P(`**${t}:** ${b}`, { numbering: { reference: 'cv', level: 0 }, align: J })),
   P('Đề nghị Quý Công ty gửi kế hoạch triển khai, danh sách nhân sự và bản vẽ đặt chờ cho các sàn sắp thi công về Ban chỉ huy công trường Yên Sở trước ngày [……]/[……]/2026.', { indent: FL, align: J, before: 60 }),
-  P('Khối lượng đặt chờ được tính trong giá trị hợp đồng thi công hệ thống cơ điện ký kết giữa hai bên; văn bản này không làm phát sinh chi phí, nghĩa vụ nào khác của Công ty.', { indent: FL, align: J }),
+  P('Khối lượng, giá trị công tác đặt chờ do hai bên thống nhất trong hợp đồng thi công hệ thống cơ điện; văn bản này không làm phát sinh chi phí, nghĩa vụ khác của Công ty.', { indent: FL, align: J }),
   P('Rất mong nhận được sự phối hợp của Quý Công ty.', { indent: FL, align: J }),
   P('Trân trọng./.', { indent: FL, align: J, after: 240 }),
   sign,
