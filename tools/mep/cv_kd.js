@@ -9,7 +9,7 @@ const W = [3900, 5171]; // text width 9071 (A4, left 3 cm, right 2 cm)
 const header = new Table({ width: { size: 9071, type: WidthType.DXA }, columnWidths: W, layout: 'fixed', borders: NOB, rows: [
   new TableRow({ children: [
     cell([C('CÔNG TY VNCN E&C', { bold: true, after: 0 }), C('Số: ……/CV/NOXH-YS', { after: 0 }),
-      C('V/v: Chuẩn bị công tác đặt chờ cơ điện (MEP) trong kết cấu', { after: 0, size: 22 })], W[0]),
+      C('V/v: Triển khai công tác đặt chờ hệ thống cơ điện (MEP)', { after: 0, size: 22 })], W[0]),
     cell([C('CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM', { bold: true, after: 0 }), C('Độc lập – Tự do – Hạnh phúc', { bold: true, after: 0 }),
       C('–––––––––––––––', { after: 60 }), C('Hà Nội, ngày …… tháng 12 năm 2026', { italics: true, after: 0 })], W[1]),
   ] })] });
@@ -40,12 +40,11 @@ const children = [
   header,
   P('', { after: 120 }),
   C('Kính gửi: Công ty Cổ phần Xây dựng & Kỹ thuật KD Việt Nam', { bold: true, size: 26, after: 180 }),
-  P('Căn cứ kết quả chào giá gói thầu hệ thống cơ điện (MEP) – PCCC khối nhà ở xã hội CT1.2 và CT2 (CT2.1, CT2.2, CT2.3), Dự án Xây dựng nhà ở cho lực lượng vũ trang Công an nhân dân tại ô đất C3-ODK3 và C3-ODK4, phường Yên Sở, thành phố Hà Nội;', { indent: FL, align: J }),
+  P('Căn cứ thư mời chào giá gói thầu hệ thống cơ điện (MEP) – PCCC khối nhà ở xã hội CT1.2 và CT2 (CT2.1, CT2.2, CT2.3), Dự án Xây dựng nhà ở cho lực lượng vũ trang Công an nhân dân tại ô đất C3-ODK3 và C3-ODK4, phường Yên Sở, thành phố Hà Nội;', { indent: FL, align: J }),
   P('Căn cứ tiến độ thi công kết cấu thực tế tại Công trường.', { indent: FL, align: J }),
-  P('Trong thời gian hai bên hoàn thiện thương thảo, ký kết hợp đồng thi công hệ thống cơ điện, Công ty CP Đầu tư Xây dựng và Kỹ thuật VNCN E&C có chủ trương giao Quý Công ty chuẩn bị và triển khai công tác đặt chờ cơ điện trong kết cấu theo tiến độ thi công kết cấu, bảo đảm không phải khoan, cắt kết cấu sau này. Đề nghị Quý Công ty thực hiện các nội dung sau:', { indent: FL, align: J, before: 60 }),
-  ...items.map(([t, b]) => P(`**${t}:** ${b}`, { numbering: { reference: 'cv', level: 0 }, align: J })),
-  P('Đề nghị Quý Công ty gửi kế hoạch triển khai, danh sách nhân sự và bản vẽ đặt chờ cho các sàn sắp thi công về Ban chỉ huy công trường Yên Sở trước ngày [……]/[……]/2026.', { indent: FL, align: J, before: 60 }),
-  P('Khối lượng, giá trị công tác đặt chờ do hai bên thống nhất trong hợp đồng thi công hệ thống cơ điện; văn bản này không làm phát sinh chi phí, nghĩa vụ khác của Công ty.', { indent: FL, align: J }),
+  P('Trong thời gian chờ báo giá và hồ sơ đề xuất, để bảo đảm tiến độ chung của Dự án, Công ty CP Đầu tư Xây dựng và Kỹ thuật VNCN E&C đề nghị Quý Công ty triển khai song song công tác thi công các cấu kiện, phụ kiện cơ điện đặt sẵn trong kết cấu, công tác trình duyệt vật liệu và quản lý thi công, tuân thủ quy trình quản lý chất lượng và quy định thi công chung của Dự án.', { indent: FL, align: J, before: 60 }),
+  P('Khối lượng được các bên xác nhận theo thực tế thi công được nghiệm thu và thanh toán theo đơn giá do hai bên thỏa thuận, trên nguyên tắc bảo đảm chi phí hợp lý của các bên.', { indent: FL, align: J }),
+  P('Đề nghị Quý Công ty cử cán bộ đến Công trường phối hợp thực hiện công việc với Ban điều hành dự án của Công ty trước ngày [……]/[……]/2026.', { indent: FL, align: J }),
   P('Rất mong nhận được sự phối hợp của Quý Công ty.', { indent: FL, align: J }),
   P('Trân trọng./.', { indent: FL, align: J, after: 240 }),
   sign,
