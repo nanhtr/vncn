@@ -9,7 +9,7 @@ const W = [3900, 5171]; // text width 9071 (A4, left 3 cm, right 2 cm)
 const header = new Table({ width: { size: 9071, type: WidthType.DXA }, columnWidths: W, layout: 'fixed', borders: NOB, rows: [
   new TableRow({ children: [
     cell([C('CÔNG TY VNCN E&C', { bold: true, after: 0 }), C('Số: ……/CV/NOXH-YS', { after: 0 }),
-      C('V/v: Chuẩn bị triển khai thi công hệ thống cơ điện (MEP) – PCCC', { after: 0, size: 22 })], W[0]),
+      C('V/v: Chuẩn bị thi công hệ thống cơ điện (MEP) – PCCC', { after: 0, size: 22 })], W[0]),
     cell([C('CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM', { bold: true, after: 0 }), C('Độc lập – Tự do – Hạnh phúc', { bold: true, after: 0 }),
       C('–––––––––––––––', { after: 60 }), C('Hà Nội, ngày …… tháng 12 năm 2026', { italics: true, after: 0 })], W[1]),
   ] })] });
@@ -40,12 +40,10 @@ const children = [
   header,
   P('', { after: 120 }),
   C('Kính gửi: Công ty Cổ phần Xây dựng & Kỹ thuật KD Việt Nam', { bold: true, size: 26, after: 180 }),
-  P('Căn cứ kết quả chào giá gói thầu hệ thống cơ điện (MEP) – PCCC khối nhà ở xã hội CT1.2 và CT2 (CT2.1, CT2.2, CT2.3), Dự án Xây dựng nhà ở cho lực lượng vũ trang Công an nhân dân tại ô đất C3-ODK3 và C3-ODK4, phường Yên Sở, thành phố Hà Nội;', { indent: FL, align: J }),
-  P('Căn cứ tiến độ thi công thực tế tại Công trường.', { indent: FL, align: J }),
-  P('Công ty CP Đầu tư Xây dựng và Kỹ thuật VNCN E&C đang hoàn thiện thủ tục ký kết hợp đồng thi công hệ thống cơ điện (MEP) – PCCC với Quý Công ty. Để bảo đảm tiến độ chung của Dự án, Công ty đề nghị Quý Công ty chủ động chuẩn bị các công tác sau:', { indent: FL, align: J, before: 60 }),
-  ...items.map(([t, b]) => P(`**${t}:** ${b}`, { numbering: { reference: 'cv', level: 0 }, align: J })),
-  P('Hồ sơ mục 1, 2, 4, 5, 6 đề nghị gửi về Ban chỉ huy công trường Yên Sở trước ngày [……]/[……]/2026.', { indent: FL, align: J, before: 60 }),
-  P('Việc chuẩn bị nêu trên do Quý Công ty tự thực hiện và tự chịu chi phí, không làm phát sinh nghĩa vụ của Công ty trước khi hợp đồng được ký kết.', { indent: FL, align: J }),
+  P('Căn cứ kết quả chào giá gói thầu hệ thống cơ điện (MEP) – PCCC khối nhà ở xã hội CT1.2 và CT2 (CT2.1, CT2.2, CT2.3), Dự án Xây dựng nhà ở cho lực lượng vũ trang Công an nhân dân tại ô đất C3-ODK3 và C3-ODK4, phường Yên Sở, thành phố Hà Nội.', { indent: FL, align: J }),
+  P('Công ty CP Đầu tư Xây dựng và Kỹ thuật VNCN E&C có chủ trương giao Quý Công ty thực hiện gói thầu nêu trên. Hai bên sẽ thương thảo, ký kết hợp đồng trong thời gian tới.', { indent: FL, align: J }),
+  P('Để bảo đảm tiến độ chung của Dự án, đề nghị Quý Công ty chủ động chuẩn bị nhân sự, vật tư, thiết bị, biện pháp thi công và phối hợp với Ban chỉ huy công trường Yên Sở để sẵn sàng triển khai ngay khi hợp đồng được ký kết.', { indent: FL, align: J }),
+  P('Văn bản này không làm phát sinh nghĩa vụ của Công ty trước khi hợp đồng được ký kết.', { indent: FL, align: J }),
   P('Trân trọng./.', { indent: FL, align: J, after: 240 }),
   sign,
 ];
