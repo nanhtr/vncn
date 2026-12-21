@@ -15,7 +15,7 @@ const header = new Table({ width: { size: 9071, type: WidthType.DXA }, columnWid
   ] })] });
 
 const items = [
-  ['Bản vẽ đặt chờ', 'Rà soát hồ sơ thiết kế phần cơ điện đã cung cấp; lập bản vẽ đặt chờ cho từng sàn, dầm, cột, vách, tường: ống lồng (sleeve) xuyên sàn, xuyên dầm, xuyên tường; lỗ mở, hộp chờ kỹ thuật; ống luồn và hộp điện âm sàn, âm tường; dây tiếp địa, chống sét; chi tiết chôn sẵn treo đỡ (bản mã, bu lông neo). Bản vẽ phải phối hợp với kết cấu, kiến trúc và trình Công ty phê duyệt tối thiểu [……] ngày trước ngày đổ bê tông của cấu kiện tương ứng.'],
+  ['Bản vẽ đặt chờ', 'Rà soát hồ sơ thiết kế phần cơ điện đã cung cấp, lập bản vẽ đặt chờ thể hiện đầy đủ vị trí, kích thước, cao độ của mọi chi tiết cơ điện phải chờ sẵn, chôn sẵn trong kết cấu và tường xây; bản vẽ phối hợp với kết cấu, kiến trúc và trình Công ty phê duyệt tối thiểu [……] ngày trước khi đổ bê tông cấu kiện tương ứng.'],
   ['Vật tư đặt chờ', 'Chuẩn bị vật tư đúng chủng loại, quy cách theo Hồ sơ thiết kế; trình duyệt mẫu kèm CO, CQ; tập kết tại Công trường trước khi nhà thầu kết cấu thi công cốt thép cấu kiện tương ứng.'],
   ['Nhân lực', 'Bố trí kỹ sư giám sát thường trực và tổ đội thi công đặt chờ tại Công trường, làm việc theo ca, kíp của nhà thầu kết cấu.'],
   ['Phối hợp thi công', 'Nhận lịch thi công từng sàn từ Ban chỉ huy công trường; định vị, lắp đặt, cố định chắc chắn, bịt kín đầu ống trước khi nghiệm thu cốt thép; cử người trực trong quá trình đổ bê tông để kiểm tra, xử lý dịch chuyển; không làm hư hỏng cốt thép, ván khuôn.'],
