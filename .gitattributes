@@ -7,3 +7,5 @@
 *.mp4 filter=lfs diff=lfs merge=lfs -text
 *.psd filter=lfs diff=lfs merge=lfs -text
 *.xlsx filter=lfs diff=lfs merge=lfs -text
+# File nhỏ lưu ngoài LFS (mạng phiên Claude chặn upload LFS)
+**/22122026[[:space:]]-[[:space:]]Danh*.xlsx !filter !diff !merge binary
