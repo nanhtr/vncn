@@ -27,9 +27,9 @@ R=[
 ["Sếp giới thiệu","Thăng Tiến","Công ty Cổ phần Kỹ thuật Thăng Tiến","Tầng 21, tòa IDMC, 15 Phạm Hùng, Mỹ Đình 2, Nam Từ Liêm, Hà Nội","thangtien.vn","info@thangtien.vn","024 3787 0930",
  "Tư vấn thiết kế, cung cấp, lắp đặt cơ điện, PCCC công nghiệp và nhà cao tầng; thành lập 2002; >1.100 nhân sự; chi nhánh Hải Phòng, Đà Nẵng, TP.HCM, Campuchia","Tòa văn phòng SSI Hà Nội (~2,5 triệu USD, cơ điện + PCCC); Khách sạn Hilton Hà Nội Opera (~9 triệu USD); chưa thấy chung cư","—",
  "Hơn về quy mô nhân sự, có cao tầng và PCCC ở Hà Nội; cần xem kinh nghiệm chung cư","Hơn","Cao (sếp giới thiệu)","Trung bình (tự giới thiệu; liên hệ theo danh bạ 06/2023)","thangtien.vn; yellowpages.vn"],
-["Sếp giới thiệu","Việt Nhật","Chưa xác định – 2 đơn vị cùng tên ở Hà Nội: (1) Công ty TNHH Thương mại Cơ điện Việt Nhật (Viet Nhat M&E, ĐKKD 0102041014, 2009); (2) Công ty CP Đầu tư Xây dựng và Công nghệ Việt Nhật (Viet Nhat E&C JSC)","Hà Nội","vietnhat4me.wordpress.com (đơn vị 1)","","",
- "Nhà thầu hệ thống kỹ thuật, cơ điện dân dụng, công nghiệp","Chưa thấy dự án cụ thể","—",
- "Chưa đủ thông tin để so; cần hỏi sếp đúng đơn vị nào","Chưa rõ","Cao (sếp giới thiệu)","Thấp","vietnhat4me.wordpress.com; jobsgo.vn"],
+["Sếp giới thiệu","Việt Nhật","Công ty Cổ phần Đầu tư Xây dựng và Công nghệ Việt Nhật (Viet Nhat E&C JSC) – khả năng cao; cần hỏi sếp. Có thể là Công ty TNHH Thương mại Cơ điện Việt Nhật (ĐKKD 0102041014, 2009) đổi tên/chuyển đổi – chưa xác minh","Phú Diễn, Hà Nội (theo tin tuyển dụng)","","","",
+ "Xây dựng và xây lắp cơ điện: thiết kế, thi công, lắp đặt văn phòng, nhà xưởng, nhà máy; thành lập 2009; 100–499 nhân sự","Nhà máy điện tử Meiko (Hà Nội); TTTM Aeon Mall Long Biên; chưa thấy chung cư","—",
+ "Tương đương KD (quy mô vừa, thiên về nhà máy, TTTM); chưa có kinh nghiệm chung cư","Tương đương","Cao (sếp giới thiệu)","Thấp (chỉ từ trang tuyển dụng)","vietnamworks.com; jobsgo.vn; vietnhat4me.wordpress.com"],
 # mới - nhóm lớn
 ["Nhóm lớn","Alphanam E&C","Công ty Cổ phần Alphanam E&C (mã CK AME)","Hà Nội","alphanamec.com.vn","","",
  "Cơ điện MEPF: cung cấp thiết bị, lắp đặt; niêm yết","ICON 40 Hạ Long; MEPF khối nhà ở xã hội Golden City An Giang GĐ2 (2023)","Top 10 nhà thầu cơ điện 2024 (hạng 6), 2025; Top 500 DN lớn nhất VN",
