@@ -21,6 +21,15 @@ R=[
 ["Đã mời","Searefico","Công ty Cổ phần Searefico (mã CK SRF)","253 Hoàng Văn Thụ, Tân Bình, TP.HCM","searefico.com","info@searefico.com","028 3822 7260",
  "Cơ điện, HVAC, PCCC; niêm yết HoSE","West Bay Sky Residences – Ecopark; tổ hợp căn hộ cao cấp Tây Hồ (2025)","Top 3 nhà thầu cơ điện uy tín 2026; Top 10 2025",
  "Hơn về quy mô, tài chính minh bạch; trụ sở TP.HCM, giá cao, cần hỏi bộ máy ngoài Bắc","Hơn","Đã mời","Trung bình (email theo danh bạ)","searefico.com; vietnamreport.net"],
+["Sếp giới thiệu","Kinden","Công ty TNHH Kinden Việt Nam (vốn Nhật – tập đoàn Kinden)","Tòa nhà CMC, P. Dịch Vọng Hậu, Cầu Giấy, Hà Nội (danh bạ ghi tầng 5 / tầng 15)","kinden.com.vn","","024 3934 2535; 024 3934 2562",
+ "Thiết kế, thi công điện, điều hòa, thông gió, cấp thoát nước công trình dân dụng, công nghiệp; nhà thầu cơ điện Nhật hàng đầu tại VN","Chủ yếu nhà máy, văn phòng vốn Nhật; chưa thấy chung cư NOXH","Công ty con tập đoàn Kinden (Nhật)",
+ "Hơn về kỹ thuật, quản lý chất lượng; giá thường cao, quen khách Nhật – cần hỏi có nhận chung cư NOXH không","Hơn","Cao (sếp giới thiệu)","Trung bình (địa chỉ danh bạ cũ 2018)","kinden.com.vn; yellowpages.vn; vietnamworks.com"],
+["Sếp giới thiệu","Thăng Tiến","Công ty Cổ phần Kỹ thuật Thăng Tiến","Tầng 21, tòa IDMC, 15 Phạm Hùng, Mỹ Đình 2, Nam Từ Liêm, Hà Nội","thangtien.vn","info@thangtien.vn","024 3787 0930",
+ "Tư vấn thiết kế, cung cấp, lắp đặt cơ điện, PCCC công nghiệp và nhà cao tầng; thành lập 2002; >1.100 nhân sự; chi nhánh Hải Phòng, Đà Nẵng, TP.HCM, Campuchia","Tòa văn phòng SSI Hà Nội (~2,5 triệu USD, cơ điện + PCCC); Khách sạn Hilton Hà Nội Opera (~9 triệu USD); chưa thấy chung cư","—",
+ "Hơn về quy mô nhân sự, có cao tầng và PCCC ở Hà Nội; cần xem kinh nghiệm chung cư","Hơn","Cao (sếp giới thiệu)","Trung bình (tự giới thiệu; liên hệ theo danh bạ 06/2023)","thangtien.vn; yellowpages.vn"],
+["Sếp giới thiệu","Việt Nhật","Chưa xác định – 2 đơn vị cùng tên ở Hà Nội: (1) Công ty TNHH Thương mại Cơ điện Việt Nhật (Viet Nhat M&E, ĐKKD 0102041014, 2009); (2) Công ty CP Đầu tư Xây dựng và Công nghệ Việt Nhật (Viet Nhat E&C JSC)","Hà Nội","vietnhat4me.wordpress.com (đơn vị 1)","","",
+ "Nhà thầu hệ thống kỹ thuật, cơ điện dân dụng, công nghiệp","Chưa thấy dự án cụ thể","—",
+ "Chưa đủ thông tin để so; cần hỏi sếp đúng đơn vị nào","Chưa rõ","Cao (sếp giới thiệu)","Thấp","vietnhat4me.wordpress.com; jobsgo.vn"],
 # mới - nhóm lớn
 ["Nhóm lớn","Alphanam E&C","Công ty Cổ phần Alphanam E&C (mã CK AME)","Hà Nội","alphanamec.com.vn","","",
  "Cơ điện MEPF: cung cấp thiết bị, lắp đặt; niêm yết","ICON 40 Hạ Long; MEPF khối nhà ở xã hội Golden City An Giang GĐ2 (2023)","Top 10 nhà thầu cơ điện 2024 (hạng 6), 2025; Top 500 DN lớn nhất VN",
@@ -85,9 +94,9 @@ for i,h in enumerate(H,1):
     c.alignment=Alignment(horizontal="center",vertical="center",wrap_text=True); c.border=B
 ws.row_dimensions[hr].height=32
 rows=[KD]+[[str(i)]+r for i,r in enumerate(R,1)]
-fills={"Mốc so sánh":"FFF2CC","Đã mời":"E2EFDA"}
+fills={"Mốc so sánh":"FFF2CC","Đã mời":"E2EFDA","Sếp giới thiệu":"DDEBF7"}
 lv={"Hơn":"C6EFCE","Tương đương":"FFEB9C","Tương đương – Hơn":"DDEBF7","Tương đương – Kém":"FCE4D6","Kém":"FFC7CE","Chưa rõ":"EDEDED","Mốc":"FFF2CC"}
-pr={"Cao":"C6EFCE","Trung bình":"FFEB9C","Thấp":"FCE4D6"}
+pr={"Cao (sếp giới thiệu)":"C6EFCE","Cao":"C6EFCE","Trung bình":"FFEB9C","Thấp":"FCE4D6"}
 for r,row in enumerate(rows,hr+1):
     for i,v in enumerate(row,1):
         c=ws.cell(r,i,int(v) if i==1 and v.isdigit() else v); c.font=F(bold=(i==3)); c.border=B
