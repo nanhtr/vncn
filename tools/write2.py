@@ -1,6 +1,8 @@
 import openpyxl,sys,copy,json,re
 from openpyxl.styles import Font,Alignment,PatternFill,Border,Side
 from openpyxl.utils import get_column_letter as L
+from openpyxl.worksheet.hyperlink import Hyperlink
+def HL(c,loc): c.hyperlink=Hyperlink(ref=c.coordinate,location=loc.lstrip('#'))
 R,S,OUT=sys.argv[1],sys.argv[2],sys.argv[3]
 TREE=json.load(open(S+'/tree.json')); TG=json.load(open(S+'/targets.json'))
 def num(x):
@@ -52,17 +54,28 @@ def mk_detail(title,name):
     for i,w in enumerate([12,7,11,62,8,11,15,17,10,18,30,16],1): d.column_dimensions[L(i)].width=w
     d.row_dimensions[5].height=32; d.freeze_panes='E6'
     return d,[6]
-DT={'TB':mk_detail('CHI TIẾT GÓI THIẾT BỊ (mua sắm thiết bị, lắp đặt, thí nghiệm) - THEO BẢNG MS TBVT-TN / DU TOAN LD CỦA TỪNG FILE','Chi tiet thiet bi'),
-    'TC':mk_detail('CHI TIẾT GÓI THI CÔNG - THEO DU TOAN XD CỦA TỪNG FILE','Chi tiet thi cong')}
+DT={}
+def sheet_for(srcf):
+    base=re.split(r'\.xls| - MS TBVT| \(Du toan',srcf)[0].strip()
+    m=re.match(r'05092026 NOXH Yen So (CT[\d.]+)',base)
+    if m: base='PCCC '+m.group(1)
+    base=base.replace('Dien nhe (CT1.2) - 04.9.2026','Dien nhe CT1.2').replace('Dien nhe (CT2) - 04.9.2026','Dien nhe CT2').replace('TXLNT NOXH YEN SO','TXLNT')
+    base=re.sub(r'^[0-9.]+ ','',base)
+    base=re.sub(r'[\[\]:*?/\\]','',base)[:31]
+    if base not in DT:
+        DT[base]=mk_detail('CHI TIẾT THEO FILE: '+re.split(r' \(| - MS',srcf)[0],base)
+        DT[base][0]['A4']='← Về sheet Tong hop goi'; HL(DT[base][0]['A4'],"#'Tong hop goi'!A1"); DT[base][0]['A4'].font=Font(u='single',color='0563C1',name='Times New Roman')
+    return base
 FN=Font(name='Times New Roman',size=10); FB=Font(name='Times New Roman',size=10,b=True); FI=Font(name='Times New Roman',size=10,i=True,color='555555')
 EQ=re.compile(r'THIẾT BỊ|^ĐÈN|^Đèn|Công tắc|ổ cắm|^Modem|BÌNH NÓNG',re.I)
 eq_rows=[]
 def write_detail(which,code,path,node):
-    d,cur=DT[which]; r=cur[0]
     kind,rows,sc,srcf=node['det']
+    sn=sheet_for(srcf); d,cur=DT[sn]; r=cur[0]
     d.cell(r,1,code).font=FB; c=d.cell(r,4,path); c.font=FB
     for cc in range(1,13): d.cell(r,cc).fill=F_PK; d.cell(r,cc).border=BD
-    d.cell(r,11,srcf).font=FI
+    d.cell(r,11,srcf).font=FI; top=r
+    HL(d.cell(r,1),"#'Tong hop goi'!A1")
     r0=r+1; r+=1; head=''
     for x in rows:
         if kind=='xd':
@@ -90,7 +103,7 @@ def write_detail(which,code,path,node):
             for cc in (4,5,6,7): d.cell(r,cc).font=FI
             d.cell(r,4).alignment=Alignment(wrap_text=True,vertical='top',indent=2)
         if kind=='tb': d.cell(r,11,x.get('nguon') or '').font=FN
-        if flag: d.cell(r,12,flag).font=Font(name='Times New Roman',size=9,color='C00000'); eq_rows.append((which,r,code,path,head,vals))
+        if flag: d.cell(r,12,flag).font=Font(name='Times New Roman',size=9,color='C00000'); eq_rows.append((d.title,r,code,path,head,vals))
         for cc in (6,): d.cell(r,cc).number_format='#,##0.###'
         for cc in (7,8,10): d.cell(r,cc).number_format='#,##0'
         for cc in range(1,13): d.cell(r,cc).border=BD
@@ -99,7 +112,7 @@ def write_detail(which,code,path,node):
     d.cell(r,8,f'=SUM(H{r0}:H{r-1})').number_format='#,##0'; d.cell(r,10,f'=SUM(J{r0}:J{r-1})').number_format='#,##0'
     for cc in range(1,13): d.cell(r,cc).border=BD; d.cell(r,cc).font=FB
     cur[0]=r+2
-    return f"='{d.title}'!J{r}", r
+    return f"='{d.title}'!J{r}", (d.title,top)
 # ---------- tong hop ----------
 rows=[]  # (lvl,stt,name,how,ky,val/formula,note,kind)
 def tot(n): return n['val'] if not n['ch'] else sum(tot(c) for c in n['ch'])
@@ -121,8 +134,8 @@ def walk(n,code,lvl,grp,sheet,path):
         for j,c in enumerate(n['ch'],1): walk(c,f'{code}.{j}',lvl+1,grp,sheet,path)
     else:
         if n.get('det') and n['det'][0] in ('xd','tb'):
-            f,_=write_detail(sheet,code,path,n); rows[i][5]=f
-            rows[i][6]=(rows[i][6]+' | ' if rows[i][6] else '')+f"Chi tiết: sheet '{DT[sheet][0].title}'"
+            f,(sn,top)=write_detail(sheet,code,path,n); rows[i][5]=f
+            rows[i][6]=(rows[i][6]+' | ' if rows[i][6] else '')+f"Chi tiết: sheet '{sn}' dòng {top} (bấm để xem)"; rows[i].append(f"#'{sn}'!A{top}")
         elif n.get('det') and n['det'][0]=='lift':
             rows[i][3]=n['det'][2]; rows[i][4]=n['det'][1]; rows[i][5]='RATE'
         else: rows[i][5]=n['val']
@@ -139,7 +152,7 @@ def put(r,kind,vals):
     ws.row_dimensions[r].height=None
     for c,x in vals.items(): ws.cell(r,c).value=x
 for i,row in enumerate(rows):
-    lvl,stt,name,d,e,f,note,kind,n=row; r=pos[i]
+    lvl,stt,name,d,e,f,note,kind,n=row[:9]; r=pos[i]
     vals={1:stt,2:name,11:note or None}
     if kind in ('leaf',):
         if f=='RATE': vals.update({4:d,5:e,6:f'=D{r}*E{r}'})
@@ -152,6 +165,7 @@ for i,row in enumerate(rows):
         vals[7]='='+'+'.join(f'G{k}' for k in kids)
     vals[8]=f'=F{r}+G{r}'
     put(r,STY[kind],vals)
+    if len(row)>9: HL(ws.cell(r,11),row[9])
     b=ws.cell(r,2)
     if kind=='pk':
         for c in range(1,12): ws.cell(r,c).font=Font(name='Times New Roman',size=11,b=True,i=True,color='1F4E79' if n['ky']=='Gxd' else '833C0B'); ws.cell(r,c).fill=F_PK if n['ky']=='Gxd' else F_TB
@@ -160,7 +174,7 @@ for i,row in enumerate(rows):
     elif kind=='leaf':
         for c in range(1,12): ws.cell(r,c).font=Font(name='Times New Roman',size=11)
     b.alignment=Alignment(wrap_text=True,vertical='center',indent=max(0,lvl-2))
-    ws.cell(r,11).alignment=Alignment(wrap_text=True,vertical='center'); ws.cell(r,11).font=Font(name='Times New Roman',size=9,i=True,color='C00000' if 'Lưu ý' in (note or '') or '→' in (note or '') else '404040')
+    ws.cell(r,11).alignment=Alignment(wrap_text=True,vertical='center'); ws.cell(r,11).font=Font(name='Times New Roman',size=9,i=True,u='single' if len(row)>9 else None,color='C00000' if 'Lưu ý' in (note or '') or '→' in (note or '') else ('0563C1' if len(row)>9 else '404040'))
     if kind=='leaf': ws.cell(r,10).number_format='0%'
     else: ws.cell(r,10).value=None
     for c in (4,6,7,8): ws.cell(r,c).number_format='#,##0'
@@ -185,7 +199,7 @@ ws.column_dimensions['B'].width=62; ws.column_dimensions['K'].width=70
 ws.freeze_panes='C7'
 # ---------- sheet thiết bị trong DT thi công ----------
 e=wb.create_sheet('TB trong DT thi cong')
-e['A1']='CÁC THIẾT BỊ NẰM TRONG DỰ TOÁN THI CÔNG (không nằm trong gói thiết bị) - trích từ sheet Chi tiet thi cong'; e['A1'].font=Font(b=True,size=13,name='Times New Roman')
+e['A1']='CÁC THIẾT BỊ NẰM TRONG DỰ TOÁN THI CÔNG (không nằm trong gói thiết bị) - trích từ các sheet chi tiết theo file'; e['A1'].font=Font(b=True,size=13,name='Times New Roman')
 e['A2']='Theo cách lập của file gốc, các thiết bị này (đèn, ổ cắm, thiết bị vệ sinh, bình nóng lạnh, đồng hồ nước, thiết bị mạng...) được tính trong Du toan XD, tức thuộc gói thi công. Nếu tách mua sắm riêng thì lấy từ danh sách này.'
 e['A2'].font=Font(i=True,size=9,name='Times New Roman')
 hd=['Mã gói','Hệ thống / gói','Nhóm (tiêu đề trong file)','Nội dung','ĐVT','Khối lượng','Đơn giá (file)','Thành tiền theo file','Giá trị quy đổi trước thuế']
@@ -194,14 +208,17 @@ for i,h in enumerate(hd,1):
 for i,w in enumerate([12,45,30,55,8,11,15,17,18],1): e.column_dimensions[L(i)].width=w
 rr=5
 for which,r,code,path,head,vals in eq_rows:
+    pass
+for which,r,code,path,head,vals in eq_rows:
     for i,v in enumerate([code,path,head,vals[3],vals[4],vals[5],vals[6],vals[7]],1):
         c=e.cell(rr,i,v); c.font=FN; c.border=BD
-    e.cell(rr,9,f"='Chi tiet thi cong'!J{r}")
+    e.cell(rr,9,f"='{which}'!J{r}"); HL(e.cell(rr,4),f"#'{which}'!A{r}")
     for cc in (7,8,9): e.cell(rr,cc).number_format='#,##0'
     e.cell(rr,9).border=BD; e.cell(rr,4).alignment=Alignment(wrap_text=True); e.cell(rr,2).alignment=Alignment(wrap_text=True)
     rr+=1
 e.cell(rr,4,'Tổng cộng').font=FB; e.cell(rr,9,f'=SUM(I5:I{rr-1})').number_format='#,##0'; e.cell(rr,9).font=FB
 e.freeze_panes='E5'
+wb.move_sheet(e,offset=-(len(wb.sheetnames)-2))
 for d,_ in DT.values():
     d.page_setup.orientation='landscape'; d.page_setup.fitToWidth=1; d.page_setup.fitToHeight=0; d.sheet_properties.pageSetUpPr.fitToPage=True
-wb.save(OUT); print('saved',OUT,'TH rows',r+3,'TB rows',DT['TB'][1][0],'TC rows',DT['TC'][1][0],'eq',len(eq_rows))
+wb.save(OUT); print('saved',OUT,wb.sheetnames,len(eq_rows))
