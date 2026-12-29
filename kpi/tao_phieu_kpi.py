@@ -50,7 +50,7 @@ GON = False  # bản gọn: dòng thấp hơn
 DOC = True   # khổ dọc (mặc định); JSON "kho": "ngang" để in khổ ngang
 # số ký tự trên 1 dòng của từng ô (khổ ngang, khổ dọc)
 CW_NGANG = dict(nhom=150, ten=52, ghi_chu=30, file=20, dvt=13, kk1=62, kk2=62, kk3=54, kh=52, kh_gc=50, kh_ng=18, hop=50)
-CW_DOC = dict(nhom=150, ten=43, ghi_chu=18, file=14, dvt=10, kk1=50, kk2=48, kk3=40, kh=42, kh_gc=32, kh_ng=12, hop=42)
+CW_DOC = dict(nhom=150, ten=43, ghi_chu=14, file=12, dvt=9, kk1=50, kk2=48, kk3=40, kh=42, kh_gc=32, kh_ng=12, hop=42)
 CW = CW_NGANG
 RONG_DOC = dict(A=2, B=41, C=8, D=10, E=7, F=7, G=7, H=8, I=7, J=6, K=14, L=17)
 
@@ -60,7 +60,7 @@ def main(src, out_dir):
     global LH, PAD, GON, DOC, CW
     DOC = d.get("kho", "doc") != "ngang"
     if DOC:
-        LH, PAD, GON, CW = 14.5, 6, True, CW_DOC
+        LH, PAD, GON, CW = 14.5, 4, True, CW_DOC
     elif d.get("mot_trang"):
         LH, PAD, GON = 17, 5, True
     cv, kk, kh = d.get("cong_viec", []), d.get("kho_khan", []), d.get("ke_hoach", [])
@@ -177,7 +177,7 @@ def main(src, out_dir):
     r += 2
 
     # ---- Mục II (khổ dọc: sang trang mới để Mục II, III và phần ký liền một trang)
-    if DOC:
+    if DOC and len(cv) <= 16:  # phiếu ngắn; phiếu dài để tự ngắt trang
         from openpyxl.worksheet.pagebreak import Break
         ws.row_breaks.append(Break(id=r - 1))
     dat(r, "tieude2"); r += 1
