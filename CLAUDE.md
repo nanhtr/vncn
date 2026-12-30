@@ -9,6 +9,17 @@ Người dùng là cán bộ BCH Yên Sở (VNCN E&C), xưng "tao – mày". Lã
 - File lớn (pdf, xlsx, zip…) lưu bằng Git LFS: đọc bằng `git show <ref>:<path> | git lfs smudge > file`. PDF ký thường là bản scan (không có chữ), phải render ảnh để đọc.
 - Thư mục chính: `01. DỰ ÁN NOXH - YÊN SỞ/01. DỰ ÁN NOXH - ÁNH/` (03. HỢP ĐỒNG, 04. DỰ THẢO HĐ, 05. VĂN BẢN, 06. THEO DÕI ĐNTT).
 
+## Chủ trương chung của sếp (anh Q) – áp dụng khi người dùng nói "theo chủ trương sếp"
+Người dùng xác nhận ngày 21/12/2026. Tinh thần: **Bên A (EC) chỉ quản lý, kiểm soát, thanh toán; mọi việc, chi phí và rủi ro thi công thuộc nhà thầu, điều khoản chặt đến mức không còn kẽ hở để đòi thêm tiền.** Yêu cầu cụ thể của người dùng trong từng việc được ưu tiên hơn.
+1. **EC không làm gì trên hiện trường**: không làm đường tạm, không làm cả công tác chuẩn bị (mặt bằng, điện nước, rửa xe, thoát nước, hàng rào, trắc đạc, lán trại). Bên A chỉ bàn giao theo hiện trạng và giám sát; nhà thầu không làm thì Bên A làm thay và khấu trừ.
+2. **Tiền ra phải có điều kiện**: không tạm ứng nếu không thật cần; phát sinh phải ký phụ lục trước, làm trước không thanh toán; chặn thanh toán trùng với giá HĐ chính; khối lượng lấy min(hình học, chứng từ); có giữ lại, phạt, quyền khấu trừ.
+3. **Giá cố định, trọn gói** (không dùng "khoán"), rủi ro sang nhà thầu; gia hạn chỉ khi lỗi Bên A được xác nhận bằng văn bản.
+4. **Ngắn nhưng không hở**: đủ pháp lý, không chép lại HĐ gốc mà dẫn chiếu; rút gọn câu chữ nhưng không bớt nghĩa vụ nhà thầu; thuật ngữ thống nhất ("bảo đảm", không dùng "sẽ" trong nghĩa vụ).
+5. **Sửa tối thiểu**: văn bản đã ký/người khác soạn thì giữ nguyên câu chữ và số liệu, chỉ chèn cụm từ để siết, sửa bằng track changes; không đưa số liệu tờ trình nội bộ ra văn bản gửi đối tác.
+6. **Nhìn cả chuỗi hợp đồng**: đổi nhà thầu phải chuyển đủ phạm vi; vá điểm yếu HĐ cũ ở HĐ mới (bồi hoàn, định nghĩa chất thải/chứng từ đổ thải, bảo hiểm bên thứ ba).
+7. **Báo cáo trình sếp** 1–3 trang, có bảng so sánh và mức độ Cao/Trung bình/Thấp; các số [ ] để sếp chốt, không tự quyết.
+- **Tự kiểm 3 câu trước khi trình**: EC có phải bỏ tiền/làm việc gì ngoài giám sát không? Nhà thầu có kẽ đòi thêm hoặc chậm mà không bị phạt không? Có chỗ nào trả trùng hoặc trả trước không? Câu nào "có" thì siết lại.
+
 ## Dự án
 - Nhà ở cho LLVT CAND (NOXH) tại ô đất C3-ODK3, C3-ODK4, phân khu H2-4, phường Yên Sở, Hà Nội. Khối CT1.2, CT2 (CT2.1, CT2.2, CT2.3).
 - Chủ đầu tư: Liên danh IFT – Tiền Phong. Tổng thầu: Liên danh VNCN E&C – Việt Hùng, HĐ tổng thầu số 01/2026/HĐTTXL/LDIFT-TP & LD VNCNEC-VH ngày 16/7/2026 (có PL03 về thanh toán đã ký).
