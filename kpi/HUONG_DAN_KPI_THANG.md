@@ -32,7 +32,7 @@ Hằng ngày chỉ ghi nhật ký công việc; ngày **30 hằng tháng, 16:18*
 
 **Mục III – kế hoạch tháng tiếp theo**: 8–12 việc, đầy đủ, từ việc còn dở / đang chờ, bước tiếp theo
 của việc trong tháng, kế hoạch đã nêu (cọc CDM, cơ điện PCCC, phần thân, thanh toán…). Có ĐVT, kế hoạch,
-trọng số dự kiến (tổng 100%), thời hạn trong tháng sau, người giao.
+trọng số dự kiến (tổng 100%), thời hạn trong tháng sau; cột Người giao / phối hợp ghi "Mr. Quang, Mr. Hằng".
 
 **Trình bày:** khổ dọc A4 (mặc định của script), chữ không mất, không sát viền.
 
